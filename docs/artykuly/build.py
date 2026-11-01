@@ -8,7 +8,8 @@ def md(fn):
   title,summary=head.split('\n',1)
   return title.strip(),summary.strip(),body.strip()
 NEW=[ # key, kind, slug, tag, date, cover, alt, featured
- ('n16','news','inflacja-pazdziernik-2026-szybki-szacunek-gus','Inflacja','2026-10-31','1722639096482-4e1a805f9b0b','Wnętrze sklepu spożywczego z półkami pełnymi produktów',True),
+ ('n17','news','atak-hakerski-binance-6-mld-dolarow-jak-chronic-kryptowaluty','Krypto','2026-11-01','1620557287945-61841269c6ea','Telefon z aplikacją do handlu kryptowalutami',True),
+ ('n16','news','inflacja-pazdziernik-2026-szybki-szacunek-gus','Inflacja','2026-10-31','1722639096482-4e1a805f9b0b','Wnętrze sklepu spożywczego z półkami pełnymi produktów',False),
  ('n15','news','fed-ebc-stopy-bez-zmian-rpp-listopad-2026','Rynki','2026-10-30','1724482606633-fa74fe4f5de1','Osoba wkładająca banknot do kalkulatora',False),
  ('n14','news','akcyza-alkohol-oplata-cukrowa-vat-napoje-2027','Podatki','2026-10-29','1718347478205-b896d59b1d6b','Półki sklepowe pełne butelek z alkoholem',False),
  ('n13','news','obligacje-skarbowe-listopad-2026-oprocentowanie-inflacja','Oszczędzanie','2026-10-28','1633158829585-23ba8f7c8caf','Osoba układająca monety w stosy',False),
