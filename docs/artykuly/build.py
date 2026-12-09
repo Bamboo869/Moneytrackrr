@@ -8,7 +8,17 @@ def md(fn):
   title,summary=head.split('\n',1)
   return title.strip(),summary.strip(),body.strip()
 NEW=[ # key, kind, slug, tag, date, cover, alt, featured
- ('n19','news','rachunki-za-prad-2027-oplata-mocowa-cena-energii','Budżet','2026-11-03','1604177420682-0c840feb01de','Licznik energii elektrycznej',True),
+ ('n29','news','ike-ikze-limit-2026-do-31-grudnia-limity-2027','Oszczędzanie','2026-12-08','1633158829875-e5316a358c6f','Słoik z monetami i małą roślinką',True),
+ ('n28','news','program-cpn-ceny-paliw-co-od-stycznia-2027','Paliwa','2026-12-08','1646836724019-0e0f16757c93','Tankowanie samochodu na stacji paliw',False),
+ ('n25','news','black-friday-2026-ile-wydali-polacy','Budżet','2026-12-03','1566576721346-d4a3b4eaeb55','Osoba podająca kartonową paczkę',False),
+ ('n27','news','rpp-grudzien-2026-stopy-bez-zmian-raty-2027','Rynki','2026-12-02','1554224155-6726b3ff858f','Osoba z dokumentami, długopisem i kalkulatorem',False),
+ ('n26','news','inflacja-listopad-2026-szybki-szacunek-3-1','Inflacja','2026-11-30','1601598851547-4302969d0614','Wózek sklepowy w alejce supermarketu',False),
+ ('n21','news','pkb-iii-kwartal-2026-gospodarka-zwalnia','Rynki','2026-11-30','1504307651254-35680f356dfd','Dwóch pracowników przy pracy',False),
+ ('n24','news','obligacje-skarbowe-grudzien-2026-oprocentowanie','Oszczędzanie','2026-11-24','1633158829585-23ba8f7c8caf','Osoba układająca monety w stosy',False),
+ ('n23','news','wynagrodzenia-pazdziernik-2026-realne-place','Praca','2026-11-24','1767423646401-cd5b90ba5e11','Plik polskich banknotów w portfelu',False),
+ ('n22','news','oplata-abonamentowa-prad-od-grudnia-2026','Budżet','2026-11-17','1604177420682-0c840feb01de','Licznik energii elektrycznej',False),
+ ('n20','news','rpp-listopad-2026-stopy-bez-zmian-inflacja-3-5','Rynki','2026-11-04','1724482606633-fa74fe4f5de1','Osoba wkładająca banknot do kalkulatora',False),
+ ('n19','news','rachunki-za-prad-2027-oplata-mocowa-cena-energii','Budżet','2026-11-03','1604177420682-0c840feb01de','Licznik energii elektrycznej',False),
  ('n18','news','podatek-od-nadzwyczajnych-zyskow-paliwowych-ceny-paliw-listopad-2026','Paliwa','2026-11-02','1554566922-ffcbd2976091','Dystrybutory na stacji paliw',False),
  ('n17','news','atak-hakerski-binance-6-mld-dolarow-jak-chronic-kryptowaluty','Krypto','2026-11-01','1620557287945-61841269c6ea','Telefon z aplikacją do handlu kryptowalutami',False),
  ('n16','news','inflacja-pazdziernik-2026-szybki-szacunek-gus','Inflacja','2026-10-31','1722639096482-4e1a805f9b0b','Wnętrze sklepu spożywczego z półkami pełnymi produktów',False),
