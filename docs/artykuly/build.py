@@ -8,7 +8,8 @@ def md(fn):
   title,summary=head.split('\n',1)
   return title.strip(),summary.strip(),body.strip()
 NEW=[ # key, kind, slug, tag, date, cover, alt, featured
- ('n29','news','ike-ikze-limit-2026-do-31-grudnia-limity-2027','Oszczędzanie','2026-12-08','1633158829875-e5316a358c6f','Słoik z monetami i małą roślinką',True),
+ ('n30','news','fed-podwyzka-stop-grudzien-2026-dolar-zloty-kredyty','Rynki','2026-12-10','1515548212260-ac87067b15ab','Banknoty dolarowe z bliska',True),
+ ('n29','news','ike-ikze-limit-2026-do-31-grudnia-limity-2027','Oszczędzanie','2026-12-08','1633158829875-e5316a358c6f','Słoik z monetami i małą roślinką',False),
  ('n28','news','program-cpn-ceny-paliw-co-od-stycznia-2027','Paliwa','2026-12-08','1646836724019-0e0f16757c93','Tankowanie samochodu na stacji paliw',False),
  ('n25','news','black-friday-2026-ile-wydali-polacy','Budżet','2026-12-03','1566576721346-d4a3b4eaeb55','Osoba podająca kartonową paczkę',False),
  ('n27','news','rpp-grudzien-2026-stopy-bez-zmian-raty-2027','Rynki','2026-12-02','1554224155-6726b3ff858f','Osoba z dokumentami, długopisem i kalkulatorem',False),
