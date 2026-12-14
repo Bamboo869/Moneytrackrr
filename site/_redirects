@@ -1,0 +1,6 @@
+# Przekierowania (Cloudflare Workers static assets)
+# Google znalazł adresy /a/ i /en/a/ (foldery artykułów bez strony głównej) – kierujemy na listy.
+/a /aktualnosci/ 301
+/a/ /aktualnosci/ 301
+/en/a /en/news/ 301
+/en/a/ /en/news/ 301
