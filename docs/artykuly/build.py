@@ -8,7 +8,8 @@ def md(fn):
   title,summary=head.split('\n',1)
   return title.strip(),summary.strip(),body.strip()
 NEW=[ # key, kind, slug, tag, date, cover, alt, featured
- ('n31','news','najem-krotkoterminowy-ustawa-rejestr-kary-zakazy-wspolnoty','Budżet','2026-12-13','1733244766159-f58f4184fd38','Dłoń z kluczem przy drzwiach mieszkania',True),
+ ('n32','news','chwilowki-petla-zadluzenia-uokik-swieta-2026','Długi','2026-12-16','1614260938313-a7fc1a7ad0d2','Dłonie trzymające pusty portfel i telefon',True),
+ ('n31','news','najem-krotkoterminowy-ustawa-rejestr-kary-zakazy-wspolnoty','Budżet','2026-12-13','1733244766159-f58f4184fd38','Dłoń z kluczem przy drzwiach mieszkania',False),
  ('n30','news','fed-podwyzka-stop-grudzien-2026-dolar-zloty-kredyty','Rynki','2026-12-10','1515548212260-ac87067b15ab','Banknoty dolarowe z bliska',False),
  ('n29','news','ike-ikze-limit-2026-do-31-grudnia-limity-2027','Oszczędzanie','2026-12-08','1633158829875-e5316a358c6f','Słoik z monetami i małą roślinką',False),
  ('n28','news','program-cpn-ceny-paliw-co-od-stycznia-2027','Paliwa','2026-12-08','1646836724019-0e0f16757c93','Tankowanie samochodu na stacji paliw',False),
