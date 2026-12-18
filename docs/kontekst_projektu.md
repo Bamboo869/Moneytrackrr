@@ -82,3 +82,15 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - Adres kontaktowy: kontakt@moneytrackrr.app (wymaga Email Routing w Cloudflare).
 - build.py: artykuły o wojnie/konfliktach dostają `noAds:true` automatycznie (no_ads(): ≥5 słów kluczowych) – brak reklam w aplikacji i na stałej stronie (zasady Google).
 - Stare krótkie poradniki przepisane jako o1–o7 (te same adresy, ~500 słów). Brak stron noindex.
+
+## v0.24 – motyw świąteczny
+- Motyw `swieta` (THEMES/ACC w aplikacji, blok „v0.24” w index.html): śnieg, lampki w hero, czapka Mikołaja na Pieniążku, przycisk na Home `toggleXmas()`. Halloween schowany w wyborze motywów (widoczny tylko, gdy włączony). Strony statyczne mają kolory `swieta` w reader.css (bez animacji) i w THEME_JS (pages.py).
+- `site/_redirects`: 301 /a/ → /aktualnosci/, /en/a/ → /en/news/ (Cloudflare Workers static assets obsługują ten plik).
+
+## v0.25 – kalkulatory i treść na Home (pod AdSense „treści o niskiej wartości”)
+- `docs/artykuly/kalk.py` (wołany z pages.py po legal.py) generuje /kalkulatory/ + 4 kalkulatory (rata-kredytu, cel-oszczednosciowy, koszt-pozyczki-rrso, poduszka-finansowa) i EN /en/calculators/ (loan-payment, savings-goal, loan-cost-apr, emergency-fund), dodaje je do sitemap. Logika w `docs/artykuly/kalk_src.js` → kopiowana do `site/assets/kalk.js`. Style `.kc-*` na końcu `site/assets/reader.css`.
+- Liczby w przykładach w tekstach liczy Python przy budowaniu (te same wzory co JS) – po zmianie wzoru zmienić oba miejsca.
+- Kalkulator RRSO zna limity: koszty pozaodsetkowe (art. 36a ukk: <30 dni 5%, ≥30 dni 10% + 10%/rok, max 45%) i odsetki maksymalne 14,5% (stopa ref. NBP 3,75%, stan na grudzień 2026). **Przy zmianie stopy NBP zaktualizować** `MAX_INT` w kalk_src.js i teksty w kalk.py.
+- Home: sekcja `.hm-more` pod „Plany” – kafelki kalkulatorów, „Jak działa”, FAQ (z JSON-LD FAQPage w <head>), poradniki na start; linki z `data-en`. Link „Kalkulatory” w stopce aplikacji i stron statycznych, baner na liście poradników.
+- Autopilot artykułów (scheduled task „Money Trackrr – artykuł co tydzień”): poniedziałki 6:45, zawsze własne wyliczenia w zł, praktyczne kroki i linki do kalkulatorów; może pominąć tydzień bez wartościowego tematu.
+- AdSense: 2× odrzucone „treści o niskiej wartości” (ostatnio 16.12.2026). Nie zgłaszać ponownie przed ok. połową stycznia 2027 / ~80+ zaindeksowanymi stronami.
