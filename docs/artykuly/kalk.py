@@ -192,7 +192,7 @@ def pages(lang):
              ('Co zrobić, gdy koszt przekracza limit?','Sprawdź umowę i formularz informacyjny. Koszty ponad limit są z mocy prawa nienależne. Możesz zwrócić się do Rzecznika Finansowego, miejskiego lub powiatowego rzecznika konsumentów albo zgłosić sprawę do UOKiK.'),
              ('Czy „darmowa pierwsza pożyczka” jest naprawdę darmowa?','Bywa, ale tylko przy terminowej spłacie i często jedynie przy pierwszej pożyczce. Opóźnienie uruchamia odsetki za opóźnienie i koszty windykacji. Zawsze sprawdź, ile kosztuje druga pożyczka.')]
         rel=[('chwilowki-petla-zadluzenia-uokik-swieta-2026','Pożyczka na spłatę pożyczki: UOKiK ostrzega'),('jak-wyjsc-z-dlugow','Jak wyjść z długów krok po kroku'),('poduszka-finansowa','Poduszka finansowa – ile odkładać?')]
-        src=[('Ustawa o kredycie konsumenckim (tekst jednolity, Dz.U. 2023 poz. 1028)','https://eli.gov.pl/api/acts/DU/2023/1028/text.html'),
+        src=[('Ustawa o kredycie konsumenckim (tekst jednolity, Dz.U. 2025 poz. 1362)','https://eli.gov.pl/api/acts/DU/2025/1362/text/T/D20251362L.pdf'),
              ('Ustawa z 6 października 2022 r. o zmianie ustaw w celu przeciwdziałania lichwie (Dz.U. 2022 poz. 2339)','https://api.sejm.gov.pl/eli/acts/DU/2022/2339/text.pdf'),
              ('NBP – podstawowe stopy procentowe','https://nbp.pl/polityka-pieniezna/decyzje-rpp/podstawowe-stopy-procentowe-nbp/')]
         out.append(dict(slug='koszt-pozyczki-rrso',title='Kalkulator RRSO – ile naprawdę kosztuje chwilówka lub pożyczka',h1='Kalkulator kosztu pożyczki i RRSO',
@@ -217,7 +217,7 @@ def pages(lang):
              ('What if the cost exceeds the limit?','Check the agreement and the information form. Costs above the limit are not owed by law. You can contact the Financial Ombudsman, a local consumer ombudsman, or report the case to UOKiK (Poland\'s competition and consumer protection office).'),
              ('Is a “free first loan” really free?','Sometimes – but only if repaid on time, and often only the first loan. A delay triggers late-payment interest and collection costs. Always check what the second loan costs.')]
         rel=[('borrowing-to-repay-a-loan-poland-s-consumer-watchdog-sounds-the-alarm-before','Borrowing to repay a loan: the watchdog warns'),('how-to-get-out-of-debt-the-snowball-and-avalanche-methods-step-by-step','How to get out of debt step by step'),('emergency-fund-how-much-to-save','Emergency fund – how much to save?')]
-        src=[('Consumer Credit Act (Poland, consolidated text, Journal of Laws 2023 item 1028 – in Polish)','https://eli.gov.pl/api/acts/DU/2023/1028/text.html'),
+        src=[('Consumer Credit Act (Poland, consolidated text, Journal of Laws 2025 item 1362 – in Polish)','https://eli.gov.pl/api/acts/DU/2025/1362/text/T/D20251362L.pdf'),
              ('Anti-usury amendment of 6 October 2022 (Journal of Laws 2022 item 2339 – in Polish)','https://api.sejm.gov.pl/eli/acts/DU/2022/2339/text.pdf'),
              ('NBP – basic interest rates (in Polish)','https://nbp.pl/polityka-pieniezna/decyzje-rpp/podstawowe-stopy-procentowe-nbp/')]
         out.append(dict(slug='loan-cost-apr',title='APR calculator – the real cost of a payday or instalment loan',h1='Loan cost and APR calculator',

@@ -95,3 +95,9 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - Autopilot artykułów (scheduled task „Money Trackrr – artykuł co tydzień”): poniedziałki 6:45, zawsze własne wyliczenia w zł, praktyczne kroki i linki do kalkulatorów; może pominąć tydzień bez wartościowego tematu.
 - AdSense: 2× odrzucone „treści o niskiej wartości” (ostatnio 16.12.2026). Nie zgłaszać ponownie przed ok. połową stycznia 2027 / ~80+ zaindeksowanymi stronami.
 - Style kalkulatorów i stopki (`.kc-*`, `.foot-links` wrap, kolory `swieta`) są w `EXTRA` w `docs/artykuly/extract_css.py`, więc przetrwają regenerację reader.css. Uwaga: ponowne uruchomienie extract_css.py w grudniu 2026 gubiło regułę `button{cursor:pointer;border:none;background:none}` i kilka reguł aplikacji – po regeneracji porównać pliki i w razie czego przywrócić.
+
+## v1.0 – pierwsza pełna wersja (18.12.2026)
+- Wersja 1.0 (wpis `u100` w DEFAULT_UPDATES scala v0.25). Kolejne poprawki: 1.0.1, 1.0.2… (autopilot ma to w instrukcji).
+- Home: FAQ z linkami do poradników (`.hm-faq-more`, w aplikacji `openArticle(...)`, poza nią zwykły link z `data-en`), sekcja „Plany” przeniesiona na sam dół, plany odświeżone (konta i sync, PIN i kopie, wspólny budżet, więcej kalkulatorów) z `titleEn/textEn`.
+- Karta `.cta-card` (zaproszenie do trackera w artykułach): gradient niebieski→fiolet→róż + Pieniążek w tle (`::after`, SVG data-URI). Style w aplikacji, w reader.css i w EXTRA extract_css.py.
+- Artykuł n33: OKI – Osobiste Konto Inwestycyjne od 1.01.2027 (ustawa Dz.U. 2026 poz. 1098), z własnymi wyliczeniami – wzorzec dla autopilota.
