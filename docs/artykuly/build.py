@@ -8,7 +8,8 @@ def md(fn):
   title,summary=head.split('\n',1)
   return title.strip(),summary.strip(),body.strip()
 NEW=[ # key, kind, slug, tag, date, cover, alt, featured
- ('n33','news','oki-osobiste-konto-inwestycyjne-2027-ile-zaoszczedzisz','Oszczędzanie','2026-12-18','1633158829585-23ba8f7c8caf','Osoba układająca monety w stosy',True),
+ ('n34','news','rachunki-prad-gaz-2027-taryfy-ure-mrozenie-cen-gazu','Budżet','2026-12-21','1728509741559-44172bcd86b3','Niebieski płomień palnika gazowego',True),
+ ('n33','news','oki-osobiste-konto-inwestycyjne-2027-ile-zaoszczedzisz','Oszczędzanie','2026-12-18','1633158829585-23ba8f7c8caf','Osoba układająca monety w stosy',False),
  ('n32','news','chwilowki-petla-zadluzenia-uokik-swieta-2026','Długi','2026-12-16','1614260938313-a7fc1a7ad0d2','Dłonie trzymające pusty portfel i telefon',False),
  ('n31','news','najem-krotkoterminowy-ustawa-rejestr-kary-zakazy-wspolnoty','Budżet','2026-12-13','1733244766159-f58f4184fd38','Dłoń z kluczem przy drzwiach mieszkania',False),
  ('n30','news','fed-podwyzka-stop-grudzien-2026-dolar-zloty-kredyty','Rynki','2026-12-10','1515548212260-ac87067b15ab','Banknoty dolarowe z bliska',False),
