@@ -111,3 +111,4 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **Wyzwania:** okno `data-blk="challenges"`, dane `mt_challenges_v1` (też w kopii JSON), definicje w `DEF`. Jednorazowe dodanie okna obecnym użytkownikom: `S.chNew`.
 - **Kalkulator OKI/IKE/IKZE:** wzory w dwóch miejscach, `oki_cmp` (kalk.py) i `okiCmp` (kalk_src.js). Co roku zaktualizować limity IKE/IKZE, stawkę OKI i teksty.
 - **Pułapki:** `.tabs` na telefonie musi zostać `position:fixed` (nie nadpisywać `relative`); `classList.add` w obserwatorze klas bez sprawdzenia `contains` zapętla stronę.
+- **1.1.1:** w oknie „Nowy wpis” chip „+ Nowa kategoria” i podpowiedzi pod opisem (`KW`, `guess()`, `drawTip()` w ostatnim skrypcie; najpierw historia wpisów, potem słowa kluczowe). Krok „Wyzwania” w samouczku. Pomiar: `render()` przy 300 wpisach i CPU 4× wolniejszym trwa ok. 0,2 s (kandydat do optymalizacji).
