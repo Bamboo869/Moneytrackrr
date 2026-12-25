@@ -142,3 +142,8 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **1.4.1:** zakładka Money Tracker poza trackerem ma gradient z `.cta-card` (komputer: pigułka ze strzałką, telefon: tylko ikona); w trackerze wygląda jak zwykła aktywna zakładka. Do decyzji użytkownika: strona główna zawsze startująca po polsku (Google widzi ją po angielsku).
 - **1.4.2:** użytkownik odrzucił tło pod zakładką – teraz gradient ma tylko tekst (`--ga/--gb/--gc`). Skrót `#chHint` (🏆 + odręczne „Spróbuj wyzwań!”) obok ⚙️ na ekranie Start; dopisek znika po pierwszym kliknięciu (`S.chHint`) albo gdy trwa wyzwanie, samo 🏆 zostaje.
 - **1.4.3:** hasło na Home (wybór użytkownika): „Pieniądze lubią znikać. Złap je już dziś.” / „Money loves to vanish. Catch it today.” + krótszy opis. Każda linijka to osobny `<span>` i osobny wpis w słowniku EN.
+
+## v1.5 (25.12.2026) – „Mój układ”, język w nagłówku, samouczek od początku
+- **Mój układ:** osobna zakładka trackera (`data-dsec`/`data-msec` = `my`; na komputerze `S.deskAll='my'`, więc jest pamiętana; na telefonie ostatnia sekcja w pasku). Dane w `S.my={order,full}`, niezależne od `S.order/S.hidden/S.full` („Wszystko naraz” działa jak dawniej). `myApply()` nadaje oknom `data-my=half|full` i `--mo`; tryb edycji = klasa `body.my-edit` (strzałki, szerokość, usuń, dodaj, przeciąganie myszą). Samotne wąskie okno rozciąga się na cały wiersz poza edycją.
+- **Język:** przycisk `#btnLang` w nagłówku (pokazuje drugi język, jak na stałych stronach).
+- **Samouczek:** przycisk w oknie szybkiego startu (`data-qtour`) i w karcie `#startBar` od pierwszej chwili, nie dopiero po 3 wpisach. Okien z walutą i językiem celowo nie narzucamy (waluta jest wybierana przy kwocie).
