@@ -4,8 +4,8 @@
  * a bez internetu aplikacja dalej działa.
  * Przy każdej wersji aplikacji podbij CACHE, żeby stare kopie zostały usunięte.
  */
-const CACHE = 'mt-v1.3.4';
-const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon.svg'];
+const CACHE = 'mt-v1.3.5';
+const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const NET_TIMEOUT = 4000; // ms – przy słabym zasięgu nie czekamy w nieskończoność
 
 self.addEventListener('install', e => {
