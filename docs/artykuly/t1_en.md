@@ -1,75 +1,77 @@
 Getting started with Money Trackrr: set up in 5 minutes
-New to Money Trackrr? This guide takes you from the first launch to your first saved transaction – including currency, theme and window layout.
+New to Money Trackrr? Start with a single expense and set up the rest whenever you like. Here is how to add entries in seconds, drop in a whole day at once and arrange the app your way.
 ---
 Money Trackrr is a free personal finance tool that runs entirely in your browser. You do not need an account, you do not give your e-mail and you do not connect to your bank. Everything you enter stays on your device.
 
-## Step 1: The setup wizard
+## Step 1: Your first expense
 
-The first time you open the 💰 tracker tab, a short wizard appears. On the first screen you choose:
+The first time you open the 💰 tab, you see one question: "What did you last spend money on?". All you need to do is:
 
-- **Language** – Polish or English (you can change it at any time in the global settings 🌐).
-- **Starting data** – "Blank slate" if you want to start from scratch, or "Sample data" if you would rather look around a ready-made example first.
-- **Currency** – złoty, euro or US dollar. You can always convert your amounts later at the NBP exchange rate.
+1. Enter an **amount** and, if needed, change the currency (złoty, euro or US dollar).
+2. Tap one of the suggestions, e.g. "Groceries" or "Fuel". Under "Other" you can type your own name.
+3. Click **"Add and see"**.
 
-Finally you accept the terms and click "Let's get started".
+You can switch the language at the top of the window. If you would rather look around first, choose "Skip, just look around". By starting you accept the terms.
 
-![The first wizard screen – language, starting data, currency and terms](img:t_wizard_en)
+![First launch – one amount and ready-made suggestions](img:t_start_en)
 
-## Step 2: Theme
+## Step 2: Adding in seconds
 
-On the second screen you choose the look: light, cream, dark or midnight, plus an accent colour. It is purely cosmetic – you can change it in the global settings.
+The "➕ Add transaction" window has a single field. Just type **"coffee 14"** and press Enter. The app recognises the name and the amount, and picks the category from your earlier entries or from words it knows. If it cannot tell, it asks you later.
 
-## Step 3: Window layout
+- **Frequent expenses** – things you log regularly turn into a button. One click and the entry is added.
+- **The "+" button** on a phone and **"+ New entry"** on a computer open a window with the amount, category and date. On a computer the **N** key works too.
+- **New category** – add it right there, from a ready-made list or your own.
 
-Money Trackrr is made of windows: summary, calendar, transactions, budgets, goals, recurring payments, charts, average spending and accounts. Not everyone needs all of them, so there are three ready-made layouts to start with:
+![Quick adding – one field, frequent expenses and a whole day at once](img:t_quick_en)
 
-- **Simple** – just the summary, adding transactions, the list and the calendar.
-- **Planner** (recommended) – plus budgets, goals and recurring payments.
-- **Full** – everything, including charts, averages and accounts.
+## Step 3: A whole day at once
 
-After choosing a layout you can adjust it: drag a tile (on a phone, by its ⠿ handle), reorder with the arrows, set the width to full or half, or hide a window 🙈. You can return to the editor at any time via ⚙️ → "Window layout" → "Edit".
+No time to log things during the day? In the evening choose **"Whole day at once"** and type everything one after another, e.g. "coffee 14, groceries 86.40, fuel 200". The app splits it into separate entries and lists them before saving. Mark income with a plus: "salary +5200".
 
-## Step 4: The tour with Penny
+If an entry ends up without a category, the **"What went where?"** screen opens. It shows one entry at a time and you tap the right category. You can also split an amount when one receipt covered different things. You can finish later – a reminder waits on the Start screen.
 
-After setup the app offers a short tour. Penny – a little coin who lives in the corner of the screen – shows you the most important places one by one. The tour runs on sample data, so you cannot break anything, and when it ends you are back with your own data. You can run it again from the settings (⚙️ → "Start the tour").
+![A whole day at once – entries recognised from a single text](img:t_day_en)
 
-![The main view – financial summary, upcoming payments and Penny in the top right corner](img:t_top_en)
+## Step 4: Tracker sections
 
-## Step 5: Your first transaction
+The tracker is divided into five sections. On a phone they sit in a bar at the top (you can also swipe sideways to switch), and on a computer in the menu on the left:
 
-In the "➕ Add transaction" window:
+- **Start** – the summary and your latest entries, plus the calendar on a computer.
+- **Calendar** – coloured dots on the days when something happened.
+- **Entries** – adding, plus the full list with search and filters.
+- **Plan** – budgets, goals, recurring payments and challenges.
+- **Insights** – charts, average spending and accounts.
 
-1. Choose a **category** (e.g. Groceries, Salary, Rent). The "+" button next to it lets you add your own.
-2. Enter a **title** and an **amount**.
-3. Check the **date** – today by default.
-4. Optionally pick a **dot colour** for the calendar and add a note.
-5. If you have several accounts, choose the right one.
-6. Click **"Save transaction"**.
+On a computer there is also **"Everything"**, which shows all your windows on one screen.
 
-The **"Planned"** switch is useful for future expenses – a trip in two weeks, for example. A planned transaction shows up in the calendar and in budgets, but it does not reduce your balance until you book it.
+![The Start section on a computer – menu on the left, summary and latest entries](img:t_sections_en)
 
-On a phone, instead of the add window you get a floating "+" button in the bottom right corner.
+## Step 5: Make the app yours
 
-![The add transaction window – category, title, amount, date, dot colour, account and the "Planned" switch](img:t_add_en)
+After three entries, or the next day, a card called **"Make it properly yours"** appears on the Start screen with three short steps:
 
-## Step 6: Calendar and transaction list
+1. **Quick tour** – Penny, the little coin in the corner of the screen, shows you the most important places. It runs on sample data, and your own data comes back when it ends.
+2. **Window layout** – choose Simple, Planner or Full. Then you can move and hide windows.
+3. **Theme and colour** – light, cream, dark or midnight.
 
-Every transaction appears:
+You do not have to do it right away. Everything is also available in the settings ⚙️.
 
-- **in the calendar** as a coloured dot (or, if you prefer, as a line with its title; change it in ⚙️ → "Calendar"),
-- **in the transaction list**, grouped by day, with a total for each day.
+## Step 6: Editing and deleting
 
-Click a day in the calendar to select it; the (i) button opens details and editing. The "Day / Month / Year" buttons switch the calendar view, and the arrows take you to the previous or next period. In the list you can search titles and notes and filter income, expenses and planned transactions.
+Every entry has a **"•••"** menu with editing and deleting. You delete by **holding** the button: if you let go early, nothing happens. On a phone you can also swipe an entry to the left. After deleting, an "Undo" button stays visible for a moment.
 
-## Already have history at your bank? CSV import
+## Need more options?
 
-You do not have to retype everything. Below the transaction list there is an **"📥 Import bank statement (CSV)"** button. Most banks let you download your account history as a CSV file. Money Trackrr tries to recognise the date, description and amount columns automatically and matches categories based on your earlier entries. Before saving you see a preview and can correct the column mapping.
+The **"More options"** button under the quick field reveals the full form: date, note, dot colour and account. There is also a **"Planned"** switch, useful for future expenses. Such a transaction shows up in the calendar but does not reduce your balance until you book it.
+
+In the same place you will find **"📥 Import bank statement (CSV)"**. Most banks let you download your account history in this format. Before saving you see a preview and can correct the column mapping.
 
 ## A few good habits to start with
 
-- **Record expenses straight away** – ideally at the till or the same evening. After a week nobody remembers small purchases.
-- **Do not overdo categories.** 8–12 categories are enough. Too many make it harder to draw conclusions.
-- **Look at the summary once a week.** Five minutes is enough to see whether everything is going to plan.
+- **Record expenses straight away** or drop in the whole day in the evening. After a week nobody remembers small purchases.
+- **Do not overdo categories.** 8–12 are enough. Too many make it harder to draw conclusions.
+- **Try a challenge**, e.g. a week of home cooking. You will find them in the Plan section.
 - **Download a backup** 💾 every now and then. Your data lives only in your browser – more on that in the backup guide.
 
 Done! The next step is setting up budgets, goals and recurring payments – covered in a separate guide.

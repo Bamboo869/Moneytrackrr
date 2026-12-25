@@ -127,3 +127,4 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **Cały dzień:** drugi tryb okna `#qsModal` (`qf.mode='day'`). Wpis bez kategorii dostaje domyślną kategorię i znacznik `t.todo=<id tej kategorii>`; `isTodo()` jest prawdą, dopóki kategoria się nie zmieni. Sortowanie: `#sortModal`, przypomnienie `#sortBar`.
 - **Komputer (≥701 px):** `html[data-dsec]` (liczone w `desk()`), okna oznaczone `data-dk` (mapa `DK`); „Wszystko naraz” = `S.deskAll` i własny układ okien. Nowe okno trackera dopisać do `MS` i `DK`.
 - **Aktualności i Poradniki:** nadpisane `renderIndex`; liczby w tytułach koloruje `hot()`; ścieżki poradników w `PATHS` (nowy poradnik spoza ścieżek ląduje w „Pozostałe”); przeczytane w `S.read[slug]` po przewinięciu 80%. Stałe strony (/aktualnosci/, /poradniki/) mają nadal stary wygląd listy.
+- **1.3.1:** poradnik „Pierwsze kroki” (t1) napisany od nowa pod 1.3, zrzuty `site/img/t_{start,quick,day,sections}_{pl,en}.jpg`.

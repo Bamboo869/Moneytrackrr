@@ -1,75 +1,77 @@
 Pierwsze kroki w Money Trackrr: konfiguracja w 5 minut
-Nowy w Money Trackrr? Ten poradnik przeprowadzi Cię od pierwszego uruchomienia do pierwszej zapisanej operacji – z wyborem waluty, motywu i układu okien.
+Nowy w Money Trackrr? Zacznij od jednego wydatku, a resztę ustaw, kiedy zechcesz. Pokazujemy, jak dodawać wpisy w kilka sekund, wrzucić cały dzień naraz i ułożyć aplikację pod siebie.
 ---
 Money Trackrr to darmowe narzędzie do śledzenia osobistych finansów, które działa w całości w Twojej przeglądarce. Nie potrzebujesz konta, nie podajesz e-maila i nie łączysz się z bankiem. Wszystko, co wpiszesz, zostaje na Twoim urządzeniu.
 
-## Krok 1: Kreator startowy
+## Krok 1: Pierwszy wydatek
 
-Przy pierwszym wejściu do zakładki 💰 z trackerem otworzy się krótki kreator. Na pierwszym ekranie wybierasz:
+Przy pierwszym wejściu do zakładki 💰 zobaczysz jedno pytanie: „Na co poszły ostatnie pieniądze?”. Wystarczy, że:
 
-- **Język** – polski albo angielski (zmienisz go w każdej chwili w ustawieniach globalnych 🌐).
-- **Dane startowe** – „Pusta karta”, jeśli chcesz zacząć od zera, albo „Przykładowe dane”, jeśli najpierw wolisz się rozejrzeć na gotowym przykładzie.
-- **Walutę** – złoty, euro albo dolar. Kwoty zawsze możesz później przeliczyć po kursie NBP.
+1. Wpiszesz **kwotę** i w razie potrzeby zmienisz walutę (złoty, euro albo dolar).
+2. Dotkniesz jednej z podpowiedzi, np. „Zakupy spożywcze” albo „Paliwo”. Pod „Inne” wpiszesz własną nazwę.
+3. Klikniesz **„Dodaj i zobacz”**.
 
-Na koniec akceptujesz regulamin i klikasz „Zaczynamy”.
+U góry okna przełączysz język na angielski. Jeśli wolisz najpierw się rozejrzeć, wybierz „Pomiń, rozejrzę się”. Zaczynając, akceptujesz regulamin.
 
-![Pierwszy ekran kreatora – język, dane startowe, waluta i regulamin](img:t_wizard_pl)
+![Pierwsze uruchomienie – jedna kwota i gotowe podpowiedzi](img:t_start_pl)
 
-## Krok 2: Motyw
+## Krok 2: Dodawanie w kilka sekund
 
-Na drugim ekranie wybierasz wygląd: jasny, kremowy, ciemny albo „północ”, a do tego kolor akcentu. To czysto kosmetyczna decyzja – zmienisz ją w ustawieniach globalnych.
+W oknie „➕ Dodaj operację” jest jedno pole. Wpisz po prostu **„kawa 14”** i naciśnij Enter. Aplikacja sama rozpozna nazwę i kwotę, a kategorię dobierze na podstawie Twoich wcześniejszych wpisów albo słów, które zna. Jeśli nie zgadnie, zapyta o nią później.
 
-## Krok 3: Układ okien
+- **Częste wydatki** – to, co wpisujesz regularnie, pojawi się jako przycisk. Jedno kliknięcie i wpis jest dodany.
+- **Przycisk „+”** na telefonie i **„+ Nowy wpis”** na komputerze otwierają okno z kwotą, kategorią i datą. Na komputerze zadziała też klawisz **N**.
+- **Nowa kategoria** – dodasz ją od razu w tym oknie, z gotowej listy albo własną.
 
-Money Trackrr składa się z okien: podsumowanie, kalendarz, lista operacji, budżety, cele, stałe opłaty, wykresy, średnie wydatki, konta. Nie każdy potrzebuje wszystkich. Dlatego na start masz trzy gotowe układy:
+![Szybkie dodawanie – jedno pole, częste wydatki i cały dzień naraz](img:t_quick_pl)
 
-- **Prosty** – tylko podsumowanie, dodawanie operacji, lista i kalendarz.
-- **Planista** (polecany) – do tego budżety, cele i stałe opłaty.
-- **Pełny** – wszystko, łącznie z wykresami, średnimi i kontami.
+## Krok 3: Cały dzień naraz
 
-Po wybraniu układu możesz go dopasować: przeciągnij kafelek (na telefonie za uchwyt ⠿), zmień kolejność strzałkami, ustaw szerokość „pełna/połowa” albo ukryj okno 🙈. Do edytora wrócisz w każdej chwili przez ⚙️ → „Układ okien” → „Edytuj”.
+Nie masz czasu zapisywać w ciągu dnia? Wieczorem wybierz **„Cały dzień naraz”** i wpisz wszystko po kolei, np. „kawa 14, biedronka 86,40, paliwo 200”. Aplikacja rozdzieli to na osobne wpisy i pokaże je na liście przed zapisaniem. Wpływ zaznacz plusem: „wypłata +5200”.
 
-## Krok 4: Samouczek z Pieniążkiem
+Jeśli któryś wpis zostanie bez kategorii, otworzy się ekran **„Co poszło na co?”**. Pokazuje po jednym wpisie, a Ty dotykasz właściwej kategorii. Kwotę możesz też podzielić, gdy na jednym paragonie były różne rzeczy. Możesz dokończyć później – na Starcie zobaczysz przypomnienie.
 
-Po konfiguracji aplikacja zaproponuje krótki samouczek. Pieniążek – mała moneta, która mieszka w rogu ekranu – pokaże Ci po kolei najważniejsze miejsca. Samouczek działa na danych pokazowych, więc niczego nie zepsujesz, a po jego zakończeniu wracasz do swoich danych. Uruchomisz go ponownie z ustawień (⚙️ → „Uruchom samouczek”).
+![Cały dzień naraz – wpisy rozpoznane z jednego tekstu](img:t_day_pl)
 
-![Widok główny – podsumowanie finansowe, nadchodzące płatności i Pieniążek w prawym górnym rogu](img:t_top_pl)
+## Krok 4: Sekcje trackera
 
-## Krok 5: Pierwsza operacja
+Tracker dzieli się na pięć sekcji. Na telefonie są na pasku u góry (możesz je też zmieniać, przesuwając palcem w bok), a na komputerze w menu po lewej:
 
-W oknie „➕ Dodaj operację”:
+- **Start** – podsumowanie i ostatnie wpisy, a na komputerze także kalendarz.
+- **Kalendarz** – kolorowe kropki przy dniach, w których coś się działo.
+- **Wpisy** – dodawanie oraz cała lista z wyszukiwarką i filtrami.
+- **Plan** – budżety, cele, stałe opłaty i wyzwania.
+- **Analiza** – wykresy, średnie wydatki i konta.
 
-1. Wybierz **kategorię** (np. Zakupy spożywcze, Wypłata, Czynsz). Przycisk „+” obok pozwala dodać własną.
-2. Wpisz **tytuł** i **kwotę**.
-3. Sprawdź **datę** – domyślnie to dzisiaj.
-4. Opcjonalnie wybierz **kolor kropki** w kalendarzu i dopisz notatkę.
-5. Jeśli masz kilka kont, wybierz właściwe.
-6. Kliknij **„Zapisz operację”**.
+Na komputerze jest jeszcze **„Wszystko naraz”**, czyli wszystkie Twoje okna na jednym ekranie.
 
-Przełącznik **„Planowane”** przydaje się do przyszłych wydatków – np. wyjazdu za dwa tygodnie. Planowaną operację widać w kalendarzu i w budżetach, ale nie zmniejsza ona salda, dopóki jej nie zaksięgujesz.
+![Sekcja Start na komputerze – menu po lewej, podsumowanie i ostatnie wpisy](img:t_sections_pl)
 
-Na telefonie zamiast okna dodawania masz pływający przycisk „+” w prawym dolnym rogu.
+## Krok 5: Ustaw aplikację pod siebie
 
-![Okno dodawania operacji – kategoria, tytuł, kwota, data, kolor kropki, konto i przełącznik „Planowane”](img:t_add_pl)
+Po trzech wpisach albo następnego dnia na Starcie pojawi się karta **„Zacznij korzystać na poważnie”** z trzema krótkimi krokami:
 
-## Krok 6: Kalendarz i lista operacji
+1. **Samouczek** – Pieniążek, mała moneta z rogu ekranu, pokaże Ci najważniejsze miejsca. Działa na danych pokazowych, a po zakończeniu wracają Twoje.
+2. **Układ okien** – wybierasz Prosty, Planista albo Pełny. Potem możesz okna przesuwać i ukrywać.
+3. **Motyw i kolor** – jasny, kremowy, ciemny albo północ.
 
-Każda operacja pojawia się:
+Nie musisz robić tego od razu. Do wszystkiego wrócisz przez ustawienia ⚙️.
 
-- **w kalendarzu** jako kolorowa kropka (albo – jeśli wolisz – jako linia z tytułem; zmienisz to w ⚙️ → „Kalendarz”),
-- **na liście operacji**, pogrupowanej według dni, z sumą dla każdego dnia.
+## Krok 6: Poprawianie i usuwanie
 
-Kliknij dzień w kalendarzu, żeby go zaznaczyć, a przycisk (i) otworzy szczegóły i edycję. Przyciski „Dzień / Miesiąc / Rok” przełączają widok kalendarza, a strzałki przenoszą Cię do poprzedniego lub następnego okresu. Na liście możesz szukać po tytule i notatkach oraz filtrować przychody, wydatki i operacje planowane.
+Każdy wpis ma menu **„•••”** z edycją i usuwaniem. Usuwanie działa przez **przytrzymanie** przycisku: gdy puścisz go wcześniej, nic się nie stanie. Na telefonie możesz też przesunąć wpis w lewo. Po usunięciu przez chwilę widać przycisk „Cofnij”.
 
-## Masz już historię w banku? Import CSV
+## Potrzebujesz więcej opcji?
 
-Nie musisz przepisywać wszystkiego ręcznie. Pod listą operacji jest przycisk **„📥 Importuj wyciąg z banku (CSV)”**. Większość banków pozwala pobrać historię rachunku w formacie CSV. Money Trackrr sam spróbuje rozpoznać kolumny z datą, opisem i kwotą, a kategorie dopasuje na podstawie Twoich wcześniejszych wpisów. Przed zapisaniem zobaczysz podgląd i możesz poprawić przypisanie kolumn.
+Przycisk **„Więcej opcji”** pod szybkim polem odsłania pełny formularz: datę, notatkę, kolor kropki i konto. Jest tam też przełącznik **„Planowane”**, przydatny przy przyszłych wydatkach. Taka operacja jest widoczna w kalendarzu, ale nie zmniejsza salda, dopóki jej nie zaksięgujesz.
+
+W tym samym miejscu znajdziesz **„📥 Importuj wyciąg z banku (CSV)”**. Większość banków pozwala pobrać historię rachunku w tym formacie. Przed zapisaniem zobaczysz podgląd i poprawisz przypisanie kolumn.
 
 ## Kilka dobrych nawyków na start
 
-- **Zapisuj wydatki od razu** – najlepiej przy kasie albo wieczorem tego samego dnia. Po tygodniu nikt nie pamięta drobnych zakupów.
-- **Nie przesadzaj z kategoriami.** 8–12 kategorii wystarczy. Za dużo utrudnia wyciąganie wniosków.
-- **Raz w tygodniu zajrzyj do podsumowania.** Pięć minut wystarczy, żeby zobaczyć, czy wszystko idzie zgodnie z planem.
-- **Pobierz kopię zapasową** 💾 raz na jakiś czas. Dane są tylko w Twojej przeglądarce – więcej o tym w poradniku o kopii zapasowej.
+- **Zapisuj wydatki od razu** albo wrzuć cały dzień wieczorem. Po tygodniu nikt nie pamięta drobnych zakupów.
+- **Nie przesadzaj z kategoriami.** 8–12 wystarczy. Za dużo utrudnia wyciąganie wniosków.
+- **Spróbuj wyzwania**, np. tygodnia gotowania w domu. Znajdziesz je w sekcji Plan.
+- **Pobierz kopię zapasową** 💾 raz na jakiś czas. Dane są tylko w Twojej przeglądarce, więcej o tym w poradniku o kopii zapasowej.
 
 Gotowe! Kolejny krok to ustawienie budżetów, celów i stałych opłat – o tym w osobnym poradniku.
