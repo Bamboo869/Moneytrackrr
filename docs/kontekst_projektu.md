@@ -112,3 +112,11 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **Kalkulator OKI/IKE/IKZE:** wzory w dwóch miejscach, `oki_cmp` (kalk.py) i `okiCmp` (kalk_src.js). Co roku zaktualizować limity IKE/IKZE, stawkę OKI i teksty.
 - **Pułapki:** `.tabs` na telefonie musi zostać `position:fixed` (nie nadpisywać `relative`); `classList.add` w obserwatorze klas bez sprawdzenia `contains` zapętla stronę.
 - **1.1.1:** w oknie „Nowy wpis” chip „+ Nowa kategoria” i podpowiedzi pod opisem (`KW`, `guess()`, `drawTip()` w ostatnim skrypcie; najpierw historia wpisów, potem słowa kluczowe). Krok „Wyzwania” w samouczku. Pomiar: `render()` przy 300 wpisach i CPU 4× wolniejszym trwa ok. 0,2 s (kandydat do optymalizacji).
+
+## v1.2 – płynność (25.12.2026)
+- Wpis `u120`. Moduł `FX` = ostatni blok `<script>`, CSS „v1.2” na końcu głównego `<style>`.
+- **Szybkość:** pamięć `Intl.NumberFormat` i `toLocaleDateString` + okna niewidoczne rysowane dopiero po pokazaniu (`LAZY`, `dirty`, ResizeObserver). `render()` przy 300 wpisach: 219 → ok. 54 ms (CPU 4× wolniejszy). Nowe ciężkie okno warto dopisać do `LAZY`.
+- **Pigułka (tap pill glide):** `glide()` obsługuje kontenery z `GL` (`.seg, .m-sec, .qs-chips, .qs-day`); aktywny przycisk ma klasę `active` albo `on`. W kalkulatorach osobna kopia w `kalk_src.js`.
+- **Przytrzymaj, aby usunąć:** selektor `HOLD` (`.btn-small.danger`, `.del-item`, `[data-ch-del]`), 0,8 s; klawiatura działa po staremu. Nowy przycisk usuwania wystarczy oznaczyć `btn-small danger`.
+- **Gesty (telefon):** okno w dół = zamknij (nie dotyczy kreatora), bok = zmiana sekcji, wpis w lewo = usuń z cofnięciem.
+- **Pozostałe:** `openM/closeM` z morfingiem z klikniętego elementu, `FX.fly` (kwota do salda), `FX.react(mood,tekst)`, wibracje (tylko Android). Wszystko respektuje „ogranicz ruch”.
