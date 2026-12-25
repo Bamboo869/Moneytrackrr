@@ -120,3 +120,10 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **Przytrzymaj, aby usunąć:** selektor `HOLD` (`.btn-small.danger`, `.del-item`, `[data-ch-del]`), 0,8 s; klawiatura działa po staremu. Nowy przycisk usuwania wystarczy oznaczyć `btn-small danger`.
 - **Gesty (telefon):** okno w dół = zamknij (nie dotyczy kreatora), bok = zmiana sekcji, wpis w lewo = usuń z cofnięciem.
 - **Pozostałe:** `openM/closeM` z morfingiem z klikniętego elementu, `FX.fly` (kwota do salda), `FX.react(mood,tekst)`, wibracje (tylko Android). Wszystko respektuje „ogranicz ruch”.
+
+## v1.3 – szybkie dodawanie, cały dzień, sekcje na komputerze, nowe listy artykułów (25.12.2026)
+- Wpis `u130`. Moduł = ostatni blok `<script>`; CSS „v1.3” na końcu głównego `<style>`. Z modułu v1.1 korzysta przez `window.__qs`.
+- **Dodawanie:** pole `#qaIn` („kawa 14”, Enter) nad starym formularzem, który jest schowany pod „Więcej opcji” (`S.addAdv`). `parse()` rozbija tekst na wpisy (przecinki, nowe linie, dyktowanie bez znaków), `sug()` dobiera kategorię: historia, potem słowa kluczowe. `freq()` = częste wpisy (min. 2× w 90 dni). Skrót `N` na komputerze.
+- **Cały dzień:** drugi tryb okna `#qsModal` (`qf.mode='day'`). Wpis bez kategorii dostaje domyślną kategorię i znacznik `t.todo=<id tej kategorii>`; `isTodo()` jest prawdą, dopóki kategoria się nie zmieni. Sortowanie: `#sortModal`, przypomnienie `#sortBar`.
+- **Komputer (≥701 px):** `html[data-dsec]` (liczone w `desk()`), okna oznaczone `data-dk` (mapa `DK`); „Wszystko naraz” = `S.deskAll` i własny układ okien. Nowe okno trackera dopisać do `MS` i `DK`.
+- **Aktualności i Poradniki:** nadpisane `renderIndex`; liczby w tytułach koloruje `hot()`; ścieżki poradników w `PATHS` (nowy poradnik spoza ścieżek ląduje w „Pozostałe”); przeczytane w `S.read[slug]` po przewinięciu 80%. Stałe strony (/aktualnosci/, /poradniki/) mają nadal stary wygląd listy.
