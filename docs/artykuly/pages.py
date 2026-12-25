@@ -140,7 +140,7 @@ def shell(lang,title,desc,canon,alt,body,ld,og_img=None,og_type='website',extra_
      f'{extra_head}<script type="application/ld+json">{ldj}</script>\n</head>\n'
      f'<body data-lang="{lang}" data-copied="{esc(l["copied"])}">\n<div class="page">\n'
      f'<div class="hero"><div class="hero-in">\n  <div class="hero-top">\n'
-     f'    <div><h1><a href="/">Money <span>Trackrr</span></a></h1><div class="tag">{l["sub"]}</div></div>\n'
+     f'    <div><div class="bh"><a href="/">Money <span>Trackrr</span></a></div><div class="tag">{l["sub"]}</div></div>\n'
      f'    <div class="hero-right">{lang_btn}<a class="ibtn" href="/#tracker" title="{l["tracker"]}" style="{ib}">💰</a></div>\n'
      f'  </div>\n  <div class="tabs" id="tabs">{tabs}</div>\n</div></div>\n'
      f'<section class="view active" id="{vid}">\n{body}\n</section>\n'
@@ -263,7 +263,7 @@ def build():
                 tg=TAG_EN.get(a.get('tag'),a.get('tag')) if en else a.get('tag')
                 return (f'<a class="ls-card" href="{href}/"><img loading="lazy" decoding="async" src="{esc(img(a.get("cover"),640))}" alt="{esc(t)}">'
                         f'<div><small>{TAG_EMO.get(a.get("tag"),"📰")} {esc(tg)} · {fmt_date(a["date"],lang)}</small><b>{esc(t)}</b><p>{esc(sm)}…</p></div></a>')
-            calc_link=(f'<a class="kc-promo" href="{"/en/calculators/" if en else "/kalkulatory/"}">🧮 <b>{l["calcs"]}</b><span>{"Loan payment, savings goal, APR, emergency fund" if en else "Rata kredytu, cel oszczędnościowy, RRSO, poduszka finansowa"} →</span></a>') if guide else ''
+            calc_link=(f'<a class="kc-promo" href="{"/en/calculators/" if en else "/kalkulatory/"}">🧮 <b>{l["calcs"]}</b><span>{"Loan payment, savings goal, APR, emergency fund, OKI and IKE" if en else "Rata kredytu, cel oszczędnościowy, RRSO, poduszka finansowa, OKI i IKE"} →</span></a>') if guide else ''
             body=f'<div class="ls-wrap"><h1>{h}</h1><p class="ls-lead">{intro}</p>{calc_link}<div class="ls-list">{"".join(card(a) for a in items)}</div></div>'
             ld={'@context':'https://schema.org','@type':'CollectionPage','name':h,'description':intro,'inLanguage':lang,'url':BASE+path,'publisher':org(),
                 'mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':BASE+(f'/en/a/{a["slugEn"]}/' if en else f'/a/{a["slug"]}/')} for i,a in enumerate(items)]}}

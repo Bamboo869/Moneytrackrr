@@ -128,6 +128,8 @@ a.sug{color:inherit;text-decoration:none}a.sug:hover b{color:var(--blue)}
 .rd-au .rd-av{width:62px;height:62px;font-size:21px}
 .rd-au b{font-size:16.5px;display:block}.rd-au em{font-style:normal;color:var(--muted);font-size:13.5px}.rd-au p{font-size:14.5px;line-height:1.6;margin:8px 0 10px}
 .rd-au nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;font-weight:650}.rd-au nav a{color:var(--blue);text-decoration:none}.rd-au nav a:hover{text-decoration:underline}
+/* v1.3.3: kropki list nie uciekają poza ekran */
+.about ul,.about ol{padding-left:22px;margin:.4em 0 1em}.about li{margin:.35em 0}.about h1{line-height:1.2}
 """
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1366,'height':900})
@@ -137,5 +139,7 @@ with sync_playwright() as p:
     css=pg.evaluate(JS)
     b.close()
 os.makedirs(os.path.dirname(OUT),exist_ok=True)
+import re
+css=re.sub(r'\.(brand|hero) h1',r'.\1 .bh',css) # v1.3.3: logo na stałych stronach to div.bh, żeby H1 był jeden
 open(OUT,'w',encoding='utf-8').write('/* wygenerowane z aplikacji przez docs/artykuly/extract_css.py – nie edytuj ręcznie */\n'+css+EXTRA)
 print('reader.css',len(css)//1024,'KB')
