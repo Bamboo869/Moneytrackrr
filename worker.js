@@ -12,13 +12,13 @@ export default {
         const res = await env.ASSETS.fetch(request);
         if (!res.ok) return res;
         const man = await res.json();
-        const png = (n, size, extra) => ({ src: `/icons/m/${m}-${n}.png`, sizes: `${size}x${size}`, type: 'image/png', ...extra });
+        const png = (n, size, extra) => ({ src: `/icons/p/${m}-${n}.png`, sizes: `${size}x${size}`, type: 'image/png', ...extra });
         man.icons = [png('192', 192), png('512', 512), png('mask', 512, { purpose: 'maskable' })];
         return new Response(JSON.stringify(man), { headers: { 'content-type': 'application/manifest+json; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
       }
       const n = FILES[url.pathname];
       if (n) {
-        const res = await env.ASSETS.fetch(new URL(`/icons/m/${m}-${n}.png`, url));
+        const res = await env.ASSETS.fetch(new URL(`/icons/p/${m}-${n}.png`, url));
         if (res.ok) return new Response(res.body, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=3600' } });
       }
     } catch (e) { /* w razie kłopotu zwykły plik */ }
