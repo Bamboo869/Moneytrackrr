@@ -63,7 +63,7 @@ Każdy wpis ma menu **„•••”** z edycją i usuwaniem. Usuwanie działa 
 
 ## Potrzebujesz więcej opcji?
 
-Przycisk **„Więcej opcji”** pod szybkim polem odsłania pełny formularz: datę, notatkę, kolor kropki i konto. Jest tam też przełącznik **„Planowane”**, przydatny przy przyszłych wydatkach. Taka operacja jest widoczna w kalendarzu, ale nie zmniejsza salda, dopóki jej nie zaksięgujesz.
+Przycisk **„Więcej opcji”** pod szybkim polem odsłania pełny formularz: datę, notatkę, kolor kropki i konto. Jest tam też przełącznik **„Dopiero planuję”**, przydatny przy przyszłych wydatkach. Taka operacja jest widoczna w kalendarzu, ale nie zmniejsza salda, dopóki jej nie zaksięgujesz.
 
 W tym samym miejscu znajdziesz **„📥 Importuj wyciąg z banku (CSV)”**. Większość banków pozwala pobrać historię rachunku w tym formacie. Przed zapisaniem zobaczysz podgląd i poprawisz przypisanie kolumn.
 

@@ -63,7 +63,7 @@ Every entry has a **"•••"** menu with editing and deleting. You delete by 
 
 ## Need more options?
 
-The **"More options"** button under the quick field reveals the full form: date, note, dot colour and account. There is also a **"Planned"** switch, useful for future expenses. Such a transaction shows up in the calendar but does not reduce your balance until you book it.
+The **"More options"** button under the quick field reveals the full form: date, note, dot colour and account. There is also a **"Just planning"** switch, useful for future expenses. Such a transaction shows up in the calendar but does not reduce your balance until you book it.
 
 In the same place you will find **"📥 Import bank statement (CSV)"**. Most banks let you download your account history in this format. Before saving you see a preview and can correct the column mapping.
 
