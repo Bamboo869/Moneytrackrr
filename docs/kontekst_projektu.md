@@ -139,3 +139,4 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - Okno kategorii: `CAT_EMO` (207 emotek w 8 grupach, używa go też szybki wpis), `#cmPv`, `#cmTy`, `#cmGr`, `#cmCol`; ukryty `#catType` i `#catIcon` nadal trzymają wartości, zapisuje `saveCat()`.
 - Ikona aplikacji = obrazek użytkownika (Pieniążek na granacie), `icons/pieniazek-{192,512,mask}.png` w manifeście; stare nazwy icon-*.png mają tę samą grafikę. Mechanizm ikon miesięcznych i `worker.js` USUNIĘTE – hosting to znów same pliki statyczne.
 - SEO: `WebSite` + `Organization` w JSON-LD na stronie głównej (nazwa witryny w Google). Problem: Google poprawia „trackrr” na „tracker”.
+- **1.4.1:** zakładka Money Tracker poza trackerem ma gradient z `.cta-card` (komputer: pigułka ze strzałką, telefon: tylko ikona); w trackerze wygląda jak zwykła aktywna zakładka. Do decyzji użytkownika: strona główna zawsze startująca po polsku (Google widzi ją po angielsku).
