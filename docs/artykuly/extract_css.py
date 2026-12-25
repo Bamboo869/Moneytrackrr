@@ -119,6 +119,15 @@ a.sug{color:inherit;text-decoration:none}a.sug:hover b{color:var(--blue)}
 .kc-cmp small{color:var(--muted);font-size:12.5px}.kc-cmp.off{opacity:.5}
 .kc-seg button,.kc-card,.cta-card button{transition:transform .16s cubic-bezier(.22,.8,.24,1),background-color .2s,border-color .2s}.kc-seg button:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* podpis i ramka autora */
+.rd-by{display:flex;gap:12px;align-items:center;margin:0 0 20px;color:var(--text)}
+.rd-av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;letter-spacing:-.02em;color:#fff;background:linear-gradient(135deg,#2f7bff,#7a3ce0 60%,#c9457f)}
+.rd-by a{color:inherit;text-decoration:none;font-weight:750;font-size:15px}.rd-by a:hover{color:var(--blue);text-decoration:underline}
+.rd-by div>span{font-weight:500;color:var(--muted);font-size:13.5px}.rd-by small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.rd-au{display:flex;gap:16px;margin:28px 0 18px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.rd-au .rd-av{width:62px;height:62px;font-size:21px}
+.rd-au b{font-size:16.5px;display:block}.rd-au em{font-style:normal;color:var(--muted);font-size:13.5px}.rd-au p{font-size:14.5px;line-height:1.6;margin:8px 0 10px}
+.rd-au nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;font-weight:650}.rd-au nav a{color:var(--blue);text-decoration:none}.rd-au nav a:hover{text-decoration:underline}
 """
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1366,'height':900})

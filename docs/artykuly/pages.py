@@ -202,16 +202,17 @@ def article_html(a,lang,A_by_kind):
          '<article class="rd-main" id="rdMain">\n'
          f'<div class="rd-crumbs"><a href="/">Money Trackrr</a> › <a href="{k_path}">{k_name}</a></div>\n'
          f'<span class="tagpill">{esc(tag)}</span><h1>{esc(title)}</h1>\n'
-         f'<div class="rd-meta"><span><time datetime="{a["date"]}">{fmt_date(a["date"],lang)}</time></span><span>·</span><span>{mins} {l["read"]}</span><span>·</span><span>{l["by"]}</span></div>\n'
-         f'{lead}\n{hero}\n<div class="rd-body"><div id="ch-top"></div>{html_body}</div>\n'
+         f'{lead}<div class="rd-by"><span class="rd-av" aria-hidden="true">TW</span><div><a href="{"/en/about/#author" if lang=="en" else "/o-nas/#autor"}" rel="author">{"Tommy W." if lang=="en" else "Tomasz W."}</a> <span>· {"editor, developer" if lang=="en" else "redaktor, deweloper"}</span><small><time datetime="{a["date"]}">{fmt_date(a["date"],lang)}</time> · {mins} {l["read"]}</small></div></div>\n{hero}\n<div class="rd-body"><div id="ch-top"></div>{html_body}</div>\n'
          f'<div class="rd-share"><button type="button" class="btn-small" id="rdCopy">{l["copy"]}</button><button type="button" class="btn-small" id="rdShare">{l["share"]}</button></div>\n'
-         f'<div class="rd-disc">{l["disc"]}</div>\n{ad}\n</article>\n'
+         f'{AU_BOX[lang]}<div class="rd-disc">{l["disc"]}</div>\n{ad}\n</article>\n'
          f'<aside class="rd-right"><div class="rd-sticky" id="rdRight">{right}</div></aside>\n</div>')
     return out,title,summ,body,cover,tag,guide,k_path,k_name,ads
 
 def org():
     return {'@type':'Organization','name':'Money Trackrr','url':BASE+'/','logo':{'@type':'ImageObject','url':BASE+'/icons/icon-512.png'}}
 
+# podpis autora; to samo w aplikacji (AU_BOX w site/index.html)
+AU_BOX={'pl':'''<aside class="rd-au"><span class="rd-av" aria-hidden="true">TW</span><div><b>Tomasz W.</b><em>Redaktor, deweloper</em><p>Stworzył i prowadzi Money Trackrr, darmową aplikację do budżetu domowego. Redaguje aktualności i poradniki oraz buduje kalkulatory.</p><nav><a href="/o-nas/#jak">Jak powstają artykuły</a><a href="mailto:kontakt@moneytrackrr.app">Zgłoś błąd</a><a href="https://www.tiktok.com/@moneytrackrr" target="_blank" rel="noopener">TikTok</a></nav></div></aside>''','en':'''<aside class="rd-au"><span class="rd-av" aria-hidden="true">TW</span><div><b>Tommy W.</b><em>Editor, developer</em><p>Created and runs Money Trackrr, a free household budget app. Edits the news and guides and builds the calculators.</p><nav><a href="/en/about/#how">How our articles are made</a><a href="mailto:kontakt@moneytrackrr.app">Report a mistake</a><a href="https://www.tiktok.com/@moneytrackrr" target="_blank" rel="noopener">TikTok</a></nav></div></aside>'''}
 def build():
     import hashlib
     A=load()
@@ -235,7 +236,7 @@ def build():
             thin=len(body)<THIN
             ld=[{'@context':'https://schema.org','@type':'Article' if guide else 'NewsArticle','headline':title[:110],'description':summ,
                  'image':[cover] if cover else [],'datePublished':a['date']+'T08:00:00+02:00','dateModified':a['date']+'T08:00:00+02:00',
-                 'inLanguage':lang,'author':{'@type':'Organization','name':l['by'],'url':BASE+('/en/about/' if en else '/o-nas/')},
+                 'inLanguage':lang,'author':{'@type':'Person','name':'Tommy W.' if en else 'Tomasz W.','jobTitle':'Editor, developer' if en else 'Redaktor, deweloper','url':BASE+('/en/about/#author' if en else '/o-nas/#autor')},
                  'publisher':org(),'mainEntityOfPage':BASE+path,'articleSection':tag},
                 {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
                  {'@type':'ListItem','position':1,'name':'Money Trackrr','item':BASE+'/'},
@@ -271,26 +272,28 @@ def build():
     ABOUT={'pl':('O nas – kim jesteśmy i jak piszemy','Money Trackrr to darmowe narzędzie do budżetu domowego i serwis z wiadomościami o pieniądzach. Wyjaśniamy, kto za nim stoi i jak powstają artykuły.',
 f'''<h1>O nas</h1><p class="lead">Money Trackrr to mały, niezależny projekt: darmowy tracker wydatków i budżetu oraz serwis, który tłumaczy wiadomości ze świata finansów na język domowego portfela.</p>
 <h2>Narzędzie</h2><p>Tracker działa w przeglądarce i offline, bez zakładania konta. Twoje dane zostają na Twoim urządzeniu – nie wysyłamy ich na żaden serwer i nie przekazujemy reklamodawcom. Możesz zainstalować go jak aplikację na telefonie i komputerze.</p>
-<h2>Jak powstają artykuły</h2><ul>
+<h2 id="jak">Jak powstają artykuły</h2><ul>
 <li><strong>Zawsze podajemy źródła.</strong> Pod każdym tekstem znajdziesz linki do materiałów, na których się opieramy: instytucji publicznych, agencji informacyjnych i serwisów finansowych.</li>
 <li><strong>Fakty według stanu na dzień publikacji.</strong> Liczby (ceny, kursy, stopy procentowe) podajemy z datą – sytuacja może się później zmienić.</li>
 <li><strong>Co to znaczy dla Ciebie.</strong> Każdy tekst kończymy praktycznym wyjaśnieniem, jak dana wiadomość wpływa na domowy budżet.</li>
 <li><strong>Bez porad inwestycyjnych.</strong> Nasze materiały mają charakter informacyjny i edukacyjny. Nie są rekomendacją kupna ani sprzedaży czegokolwiek.</li>
 <li><strong>Narzędzia AI.</strong> Przy researchu i redakcji tekstów korzystamy z pomocy narzędzi AI. Fakty sprawdzamy w źródłach podanych pod artykułem.</li>
 <li><strong>Poprawki.</strong> Jeśli znajdziesz błąd, napisz do nas – poprawimy tekst i zaktualizujemy datę.</li></ul>
+<h2 id="autor">Kto redaguje</h2>{AU_BOX['pl']}
 <h2>Finansowanie</h2><p>Projekt jest darmowy. Utrzymują go reklamy Google wyświetlane wyłącznie w artykułach (nigdy w samym trackerze) oraz dobrowolne wsparcie na <a href="https://buymeacoffee.com/moneytrackrr" rel="noopener">Buy me a coffee</a>.</p>
 <h2>Kontakt</h2><p>Napisz na <a href="mailto:kontakt@moneytrackrr.app">kontakt@moneytrackrr.app</a> albo przez TikToka: <a href="https://www.tiktok.com/@moneytrackrr" rel="noopener">@moneytrackrr</a>. Wszystkie sposoby kontaktu znajdziesz na stronie <a href="/kontakt/">Kontakt</a>, a zasady przetwarzania danych w <a href="/polityka-prywatnosci/">Polityce prywatności</a>.</p>
 {card_cta(L['pl'],'about')}'''),
      'en':('About us – who we are and how we write','Money Trackrr is a free household budget tool and a money news site. Here is who is behind it and how our articles are made.',
 f'''<h1>About us</h1><p class="lead">Money Trackrr is a small, independent project: a free expense and budget tracker, plus a site that translates financial news into what it means for your wallet.</p>
 <h2>The tool</h2><p>The tracker runs in your browser and offline, with no account. Your data stays on your device – we never send it to a server or share it with advertisers. You can install it like an app on your phone or computer.</p>
-<h2>How our articles are made</h2><ul>
+<h2 id="how">How our articles are made</h2><ul>
 <li><strong>We always cite sources.</strong> Below every article you will find links to the material we rely on: public institutions, news agencies and financial outlets.</li>
 <li><strong>Facts as of the publication date.</strong> Numbers (prices, exchange rates, interest rates) come with a date – things may change later.</li>
 <li><strong>What it means for you.</strong> Every article ends with a practical explanation of how the news affects a household budget.</li>
 <li><strong>No investment advice.</strong> Our content is for information and education only. It is not a recommendation to buy or sell anything.</li>
 <li><strong>AI tools.</strong> We use AI tools to help with research and editing. Facts are checked against the sources listed below each article.</li>
 <li><strong>Corrections.</strong> If you spot a mistake, tell us – we will fix it and update the date.</li></ul>
+<h2 id="author">Who edits it</h2>{AU_BOX['en']}
 <h2>Funding</h2><p>The project is free. It is supported by Google ads shown only in articles (never in the tracker itself) and by voluntary support on <a href="https://buymeacoffee.com/moneytrackrr" rel="noopener">Buy me a coffee</a>.</p>
 <h2>Contact</h2><p>Email <a href="mailto:kontakt@moneytrackrr.app">kontakt@moneytrackrr.app</a> or reach us on TikTok: <a href="https://www.tiktok.com/@moneytrackrr" rel="noopener">@moneytrackrr</a>. See the <a href="/en/contact/">Contact</a> page for details and our <a href="/en/privacy/">Privacy policy</a> for how we handle data.</p>
 {card_cta(L['en'],'about')}''')}

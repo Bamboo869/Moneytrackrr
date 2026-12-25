@@ -76,7 +76,7 @@ def no_ads(*txt):
   return len(WAR.findall(' '.join(txt)))>=5
 for k,kind,slug,tag,date,cov,alt,feat in NEW:
   t,su,b=md(k+'_pl.md');te,sue,be=md(k+'_en.md')
-  out.append({'id':'s_'+slug,'kind':kind,'slug':slug,'tag':tag,'date':date,'status':'published','title':t,'summary':su,'body':b,'author':'Money Trackrr','titleEn':te,'summaryEn':sue,'bodyEn':be,'featured':feat,'cover':U(cov),'coverAlt':alt,'gallery':[]})
+  out.append({'id':'s_'+slug,'kind':kind,'slug':slug,'tag':tag,'date':date,'status':'published','title':t,'summary':su,'body':b,'author':'Tomasz W.','titleEn':te,'summaryEn':sue,'bodyEn':be,'featured':feat,'cover':U(cov),'coverAlt':alt,'gallery':[]})
   if no_ads(t,b):out[-1]['noAds']=True
 for a in old:
   a=dict(a)
