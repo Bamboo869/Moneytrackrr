@@ -101,3 +101,13 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - Home: FAQ z linkami do poradników (`.hm-faq-more`, w aplikacji `openArticle(...)`, poza nią zwykły link z `data-en`), sekcja „Plany” przeniesiona na sam dół, plany odświeżone (konta i sync, PIN i kopie, wspólny budżet, więcej kalkulatorów) z `titleEn/textEn`.
 - Karta `.cta-card` (zaproszenie do trackera w artykułach): gradient niebieski→fiolet→róż + Pieniążek w tle (`::after`, SVG data-URI). Style w aplikacji, w reader.css i w EXTRA extract_css.py.
 - Artykuł n33: OKI – Osobiste Konto Inwestycyjne od 1.01.2027 (ustawa Dz.U. 2026 poz. 1098), z własnymi wyliczeniami – wzorzec dla autopilota.
+
+## v1.1 – nowy układ, szybki start, wyzwania (25.12.2026)
+- Wpis `u110`. Kolejne poprawki: 1.1.1, 1.1.2…
+- CSS na końcu głównego `<style>` (komentarz „v1.1”), skrypt = ostatni blok `<script>`. `render/openWizard/finishWiz/setLang/closeM` są tam owinięte.
+- **Home:** hero dwukolumnowy z telefonem `#hxPhone` (dane przykładowe z `drawPhone()`), baner `#hmCh`, sekcje pojawiają się przez klasę `.rv`. Link `/#wyzwania` przewija do banera.
+- **Szybki start:** `openWizard(0)` bez `S.setup` otwiera `#qsModal` (jedna kwota + chipy). Potem karta `#startBar`: do 3 wpisów pasek postępu, dalej „Zacznij korzystać na poważnie” (samouczek, układ, motyw). Flagi: `S.qs, S.qsLay, S.qsMore, S.qsOff, S.picked, S.tourDone`. To samo okno otwiera `.m-fab`.
+- **Telefon (≤700 px):** tracker dzieli się na sekcje `html[data-msec]` = start/cal/ops/plan/stats; okno należy do sekcji przez `data-ms` (mapa `MS`). `all` = samouczek (gdy istnieje `mt_tour_backup`). Nowe okno trackera trzeba dopisać do `MS`, inaczej trafi na Start.
+- **Wyzwania:** okno `data-blk="challenges"`, dane `mt_challenges_v1` (też w kopii JSON), definicje w `DEF`. Jednorazowe dodanie okna obecnym użytkownikom: `S.chNew`.
+- **Kalkulator OKI/IKE/IKZE:** wzory w dwóch miejscach, `oki_cmp` (kalk.py) i `okiCmp` (kalk_src.js). Co roku zaktualizować limity IKE/IKZE, stawkę OKI i teksty.
+- **Pułapki:** `.tabs` na telefonie musi zostać `position:fixed` (nie nadpisywać `relative`); `classList.add` w obserwatorze klas bez sprawdzenia `contains` zapętla stronę.

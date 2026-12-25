@@ -168,7 +168,51 @@
     Array.prototype.forEach.call(ins,function(x){x.addEventListener('input',run);});[inH,inM].forEach(function(x){x.addEventListener('input',run);});run();
   }
 
-  var MAP={loan:loan,save:save,cost:cost,fund:fund};
+  /* ---------- 5. OKI / IKE / IKZE ----------
+   * Te same wzory są w kalk.py (oki_cmp). Limity i stawki na 2027 r. – zaktualizować co roku. */
+  var LIM={ike:30099,ikze:12039.6},OKI1=0.0085,OKI2=0.0071; /* 2027: 0,85% (art. 43); dalej 19% stopy ref. NBP – założenie 3,75% */
+  function okiCmp(o){ /* {start,monthly,years,rate,safe,pit} → {plain,oki,ike,ikze,paid,okiTax,relief} */
+    var r=o.rate/100/12,n=Math.round(o.years*12),free=o.safe?25000:100000;
+    function run(limit){ /* wpłaty na konto z limitem rocznym, nadwyżka na zwykły rachunek */
+      var acc=0,out=0,outPaid=0,inPaid=0,room=limit,left=o.start,rel=0;
+      for(var m=0;m<n;m++){
+        if(m%12===0)room=limit;
+        var d=o.monthly+left;left=0;var a=Math.min(d,room);room-=a;inPaid+=a;rel+=a*o.pit/100;
+        acc=(acc+a)*(1+r);out=(out+d-a)*(1+(o.safe?r*0.81:r));outPaid+=d-a;
+      }
+      return {acc:acc,out:o.safe?out:out-Math.max(0,out-outPaid)*0.19,rel:rel};
+    }
+    var pl=run(0),ik=run(LIM.ike),iz=run(LIM.ikze),b=o.start,tax=0,due=0;
+    for(var y=0;y<o.years;y++){
+      var sum=0;
+      for(var m=0;m<12;m++){b=(b+o.monthly)*(1+r);sum+=b;if(m===4){b-=due;tax+=due;due=0;}}
+      due=Math.max(0,sum/12-free)*(y===0?OKI1:OKI2);
+    }
+    b-=due;tax+=due;
+    return {plain:pl.out,oki:b,ike:ik.acc+ik.out,ikze:iz.acc*0.9+iz.out+iz.rel,paid:o.start+o.monthly*n,okiTax:tax,relief:iz.rel,ikzeTax:iz.acc*0.1};
+  }
+  function oki(root){
+    var typ=seg(root,'type',run),pit=seg(root,'pit',run),lock=seg(root,'lock',run);
+    var a=$(root,'[name=start]'),b=$(root,'[name=monthly]'),c=$(root,'[name=years]'),d=$(root,'[name=rate]'),out=$(root,'.kc-out');
+    function run(){
+      var Y=Math.round(num(c)),st=Math.max(0,num(a)),mo=Math.max(0,num(b)),R=num(d);
+      if(Y<1||Y>45||st+mo<=0||R<0||R>30){out.innerHTML='<p class="kc-warn">'+T('Wpisz wpłaty, liczbę lat (1–45) i zysk roczny (0–30%).','Enter your deposits, number of years (1–45) and annual return (0–30%).')+'</p>';return;}
+      var x=okiCmp({start:st,monthly:mo,years:Y,rate:R,safe:typ()==='safe',pit:parseFloat(pit())}),free=lock()==='no';
+      var L=[['oki','OKI',x.oki,T('wypłata kiedy chcesz','withdraw any time'),true],['ike','IKE',x.ike,T('korzyść po 60. roku życia','benefit after age 60'),!free],['ikze','IKZE',x.ikze,T('korzyść po 65. roku życia','benefit after age 65'),!free],['plain',T('Zwykłe konto','Ordinary account'),x.plain,T('z podatkiem Belki','with capital gains tax'),true]];
+      var ok=L.filter(function(i){return i[4];}).sort(function(p,q){return q[2]-p[2];}),best=ok[0],mx=Math.max(x.oki,x.ike,x.ikze,x.plain);
+      if(best[2]-x.plain<1)best=L[3];
+      var h='<div class="kc-big ok"><small>'+T('Najwięcej zostaje na:','You keep the most with:')+'</small><b>'+best[1]+'</b><small>'+zl(best[2])+(best[0]!=='plain'?' · '+T('o ','')+zl(best[2]-x.plain)+T(' więcej niż na zwykłym koncie',' more than an ordinary account'):'')+'</small></div>';
+      L.slice().sort(function(p,q){return q[2]-p[2];}).forEach(function(i){
+        h+='<div class="kc-cmp'+(i[4]?'':' off')+(i===best?' top':'')+'"><div><b>'+i[1]+'</b><span>'+zl(i[2])+'</span></div><div class="kc-prog"><i style="width:'+(i[2]/mx*100).toFixed(1)+'%"></i></div><small>'+(i[4]?i[3]:T('odpada: pieniądze potrzebne przed emeryturą','ruled out: you need the money before retirement'))+'</small></div>';});
+      h+=row(T('Wpłacisz łącznie','You pay in'),zl(x.paid))+row(T('Podatek na OKI','Tax in OKI'),zl(x.okiTax),x.okiTax>0?'neg':'')+row(T('Zwroty z PIT dzięki IKZE','Income-tax refunds from IKZE'),zl(x.relief),x.relief>0?'pos':'');
+      var over=[];if(mo*12>LIM.ikze)over.push('IKZE ('+zl2(LIM.ikze)+')');if(mo*12>LIM.ike)over.push('IKE ('+zl(LIM.ike)+')');
+      if(over.length)h+='<p class="kc-note">'+T('Wpłacasz rocznie więcej niż limit: ','You pay in more per year than the limit: ')+over.join(', ')+T('. Nadwyżkę liczymy na zwykłym koncie.','. The excess is calculated on an ordinary account.')+'</p>';
+      out.innerHTML=h;
+    }
+    [a,b,c,d].forEach(function(i){i.addEventListener('input',run);});run();
+  }
+
+  var MAP={loan:loan,save:save,cost:cost,fund:fund,oki:oki};
   Array.prototype.forEach.call(document.querySelectorAll('[data-calc]'),function(el){var f=MAP[el.getAttribute('data-calc')];if(f)f(el);});
   Array.prototype.forEach.call(document.querySelectorAll('.kc form'),function(f){f.addEventListener('submit',function(e){e.preventDefault();});});
 })();

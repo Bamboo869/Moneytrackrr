@@ -45,7 +45,29 @@ def apr_inst(K,R,n):
 def legal_limit(K,d,maxint=14.5):
     mp=0.05*K if d<30 else min(0.1*K+0.1*K*d/365,0.45*K);return mp+K*maxint/100*d/365
 
+LIM_IKE,LIM_IKZE=30099,12039.6  # limity 2027
+def oki_cmp(start,monthly,years,rate,safe,pit):
+    """Ten sam model co okiCmp w kalk_src.js."""
+    r=rate/100/12;n=years*12;free=25000 if safe else 100000
+    def run(limit):
+        acc=out=op=rel=0.0;room=limit;left=start
+        for m in range(n):
+            if m%12==0:room=limit
+            d=monthly+left;left=0;a=min(d,room);room-=a;rel+=a*pit/100
+            acc=(acc+a)*(1+r);out=(out+d-a)*(1+(r*0.81 if safe else r));op+=d-a
+        return acc,(out if safe else out-max(0,out-op)*0.19),rel
+    pl=run(0);ik=run(LIM_IKE);iz=run(LIM_IKZE);b=start;tax=due=0.0
+    for y in range(years):
+        sm=0.0
+        for m in range(12):
+            b=(b+monthly)*(1+r);sm+=b
+            if m==4:b-=due;tax+=due;due=0.0
+        due=max(0,sm/12-free)*(0.0085 if y==0 else 0.0071)
+    b-=due;tax+=due
+    return dict(plain=pl[1],oki=b,ike=ik[0]+ik[1],ikze=iz[0]*0.9+iz[1]+iz[2],paid=start+monthly*n,tax=tax,relief=iz[2])
+
 E={}
+OA=oki_cmp(0,500,10,6,False,12);OB=oki_cmp(0,1000,25,6,False,32);OC=oki_cmp(60000,0,5,4,True,12)
 P1,I1=annuity(300000,25,7.5);D1f,D1l,DI1=decreasing(300000,25,7.5);P1b,_=annuity(300000,25,8.5);P15,I15=annuity(300000,15,7.5)
 E.update(P1=P1,I1=I1,D1f=D1f,D1l=D1l,DI1=DI1,P1b=P1b,P15=P15,I15=I15)
 S1=math.ceil(need(20000,0,24,5));S1n=20000/24;N2,B2=time_to(20000,0,500,5)
@@ -274,13 +296,70 @@ def pages(lang):
             desc='Work out how big your emergency fund should be: essential expenses, 3–9 months of cover, how much is missing and when you will have it.',
             lead='Enter your essential expenses to see how much to set aside, how many months your current savings would last and when you will have the rest.',
             calc=calc_box('fund',form),txt=txt,faq=faq,rel=rel,emo='🛟'))
+    # 5. OKI / IKE / IKZE
+    form=(field('start','Masz na start' if pl else 'Starting amount',0,C,'500')+field('monthly','Ile dokładasz miesięcznie?' if pl else 'How much do you add a month?',500,C,'50')+
+          field('years','Na jak długo?' if pl else 'For how long?',10,'lat' if pl else 'years','1','1','45')+
+          field('rate','Zakładany zysk roczny' if pl else 'Assumed annual return',6,'%','0.1','0','30',hint='to założenie, nie obietnica' if pl else 'an assumption, not a promise')+
+          segm('type','W co wkładasz pieniądze?' if pl else 'Where does the money go?',[('eq','Akcje i fundusze' if pl else 'Shares and funds'),('safe','Lokaty i obligacje oszczędnościowe' if pl else 'Deposits and savings bonds')],'eq')+
+          segm('lock','Czy mogą czekać do emerytury?' if pl else 'Can it wait until retirement?',[('yes','Tak' if pl else 'Yes'),('no','Nie, mogą być potrzebne' if pl else 'No, I may need it')],'yes')+
+          segm('pit','Twój próg PIT' if pl else 'Your income-tax rate',[('12','12%'),('32','32%'),('0','Nie płacę PIT' if pl else 'I pay none')],'12'))
+    if pl:
+        txt=f'''<h2>Trzy konta, trzy różne ulgi</h2>
+<ul><li><strong>OKI</strong> (od 1 stycznia 2027): bez podatku Belki do 100 000 zł średniej wartości konta, w tym najwyżej 25 000 zł w lokatach i obligacjach oszczędnościowych. Od nadwyżki płaci się podatek od wartości: 0,85% w 2027 r. Pieniądze wypłacasz, kiedy chcesz.</li>
+<li><strong>IKE</strong>: wpłaty do {z(LIM_IKE)} w 2027 r. Brak podatku od zysku, jeśli wypłacasz po 60. roku życia (albo po 55., gdy masz już uprawnienia emerytalne) i wpłacałeś przez co najmniej 5 lat.</li>
+<li><strong>IKZE</strong>: wpłaty do 12 039,60 zł w 2027 r. (18 059,40 zł przy działalności) odliczasz od dochodu, więc zwrot z PIT dostajesz od razu. Przy wypłacie po 65. roku życia płacisz 10% od całej kwoty.</li></ul>
+<h2>Przykłady</h2>
+<ul><li><strong>500 zł miesięcznie przez 10 lat</strong> w akcjach i funduszach, zysk 6%, próg 12%: zwykłe konto {z(OA['plain'])}, OKI i IKE po {z(OA['oki'])}, IKZE {z(OA['ikze'])}. OKI i IKE dają tyle samo, bo saldo nie przekracza 100 000 zł, a IKZE prawie dorównuje im przy niskim progu.</li>
+<li><strong>1000 zł miesięcznie przez 25 lat</strong>, zysk 6%, próg 32%: zwykłe konto {z(OB['plain'])}, OKI {z(OB['oki'])} (podatek od wartości zabiera {z(OB['tax'])}), IKE {z(OB['ike'])}, a IKZE {z(OB['ikze'])} razem ze zwrotami z PIT.</li>
+<li><strong>60 000 zł na lokatach przez 5 lat</strong>, 4% rocznie: zwykłe konto {z(OC['plain'])}, OKI {z(OC['oki'])}. Zysk z OKI jest mały, bo zwolnione jest tylko 25 000 zł, a od reszty płaci się podatek od wartości.</li></ul>
+<h2>Jak wybrać?</h2>
+<ol><li>Najpierw <a href="/kalkulatory/poduszka-finansowa/">poduszka finansowa</a>. Żadna ulga nie zastąpi pieniędzy na czarną godzinę.</li>
+<li>Jeśli pieniądze mogą być potrzebne przed emeryturą, zostaje <strong>OKI</strong>.</li>
+<li>Jeśli oszczędzasz na emeryturę i płacisz 32% PIT, zacznij od <strong>IKZE</strong>, a potem dokładaj na <strong>IKE</strong>.</li>
+<li>Konta można łączyć. Limity są osobne dla każdego z nich.</li></ol>
+<h2>Co upraszczamy</h2>
+<p>Liczymy stały zysk co miesiąc, bez opłat za prowadzenie konta. Limity i progi z 2027 r. zostają bez zmian przez cały okres. Podatek na OKI od 2028 r. zależy od stóp NBP; przyjmujemy 0,71%, czyli 19% ze stopy 3,75%. Wartość konta w danym roku to średnia z sald miesięcznych (ustawa liczy ją z każdego dnia). Zwroty z PIT dodajemy na koniec, bez ich ponownego inwestowania. Zakładamy też, że spełniasz warunki wypłaty z IKE i IKZE.</p>'''
+        faq=[('Czy mogę mieć OKI, IKE i IKZE jednocześnie?','Tak. To osobne konta z osobnymi limitami i jedno nie wyklucza drugiego.'),
+             ('Co się stanie, gdy wypłacę IKE lub IKZE wcześniej?','Przy IKE zapłacisz 19% podatku od zysku. Przy zwrocie z IKZE cała wypłacona kwota dolicza się do Twojego dochodu w PIT, co może oznaczać nawet 32% podatku.'),
+             ('Czy na OKI mogę kupić zagraniczny ETF?','Możesz, ale zwolnienie obejmuje aktywa w złotych i fundusze spełniające warunki ustawy. Wartość pozostałych aktywów podlega podatkowi od pierwszej złotówki. Ten kalkulator zakłada aktywa objęte zwolnieniem.'),
+             ('Dlaczego OKI przegrywa przy dużych kwotach?','Bo od nadwyżki ponad limit płaci się podatek co roku, także wtedy, gdy portfel traci. Przy zysku 6% to i tak mniej niż podatek Belki, ale więcej niż na IKE, gdzie nie ma go wcale.')]
+        rel=[('oki-osobiste-konto-inwestycyjne-2027-ile-zaoszczedzisz','OKI od 1 stycznia 2027: ile naprawdę zaoszczędzisz'),('ike-ikze-limit-2026-do-31-grudnia-limity-2027','IKE i IKZE: limit do 31 grudnia i kwoty na 2027'),('procent-skladany','Procent składany: najprostsze wyjaśnienie')]
+        out.append(dict(slug='oki-ike-ikze',title='Kalkulator OKI, IKE i IKZE 2027 – które konto się opłaca',h1='Kalkulator OKI, IKE i IKZE',
+            desc='Porównaj OKI, IKE, IKZE i zwykłe konto: ile zostanie Ci po podatkach, ile zyskasz na PIT i które konto wybrać. Limity i stawki na 2027 rok.',
+            lead='Wpisz, ile odkładasz i na jak długo. Zobaczysz, ile zostanie Ci po podatkach na każdym z kont i które wygrywa w Twojej sytuacji.',
+            calc=calc_box('oki',form),txt=txt,faq=faq,rel=rel,src=[('Ustawa o osobistych kontach inwestycyjnych (Dz.U. 2026 poz. 1098)','https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf'),('Strefa Inwestorów – limity IKE i IKZE na 2027 rok','https://strefainwestorow.pl/emerytura/limity-ike-ikze-2027'),('Rzecznik Finansowy – poradnik IKE i IKZE','https://rf.gov.pl/wp-content/uploads/2024/01/Poradnik-RF-IKE-IKZE.pdf')],emo='🏦'))
+    else:
+        txt=f'''<h2>Three accounts, three different tax breaks</h2>
+<ul><li><strong>OKI</strong> (Poland's Personal Investment Account, from 1 January 2027): no 19% capital gains tax up to PLN 100,000 of average account value, of which at most PLN 25,000 in deposits and savings bonds. The excess is taxed on its value: 0.85% in 2027. You can withdraw any time.</li>
+<li><strong>IKE</strong> (Individual Retirement Account): deposits up to {z(LIM_IKE)} in 2027. No tax on gains if you withdraw after age 60 (or 55 with pension rights) and paid in during at least 5 years.</li>
+<li><strong>IKZE</strong> (Individual Retirement Security Account): deposits up to PLN 12,039.60 in 2027 (PLN 18,059.40 if self-employed) are deducted from income, so you get an income-tax refund right away. Withdrawals after age 65 are taxed at 10% of the whole amount.</li></ul>
+<h2>Examples</h2>
+<ul><li><strong>PLN 500 a month for 10 years</strong> in shares and funds, 6% return, 12% tax rate: ordinary account {z(OA['plain'])}, OKI and IKE {z(OA['oki'])} each, IKZE {z(OA['ikze'])}. OKI and IKE come out the same because the balance stays below PLN 100,000, and IKZE almost matches them at the lower tax rate.</li>
+<li><strong>PLN 1,000 a month for 25 years</strong>, 6% return, 32% tax rate: ordinary account {z(OB['plain'])}, OKI {z(OB['oki'])} (the asset-value tax takes {z(OB['tax'])}), IKE {z(OB['ike'])} and IKZE {z(OB['ikze'])} including the refunds.</li>
+<li><strong>PLN 60,000 in deposits for 5 years</strong> at 4%: ordinary account {z(OC['plain'])}, OKI {z(OC['oki'])}. The OKI gain is small because only PLN 25,000 is exempt and the rest is taxed on its value.</li></ul>
+<h2>How to choose</h2>
+<ol><li>An <a href="/en/calculators/emergency-fund/">emergency fund</a> first. No tax break replaces money for a rainy day.</li>
+<li>If you may need the money before retirement, <strong>OKI</strong> is what remains.</li>
+<li>If you are saving for retirement and pay the 32% rate, start with <strong>IKZE</strong>, then add to <strong>IKE</strong>.</li>
+<li>You can combine the accounts. Each has its own limit.</li></ol>
+<h2>What we simplify</h2>
+<p>We assume a steady monthly return and no account fees. The 2027 limits stay unchanged throughout. From 2028 the OKI tax depends on the central bank's rates; we use 0.71%, i.e. 19% of a 3.75% reference rate. The account value for a year is the average of monthly balances (the law uses every day). Income-tax refunds are added at the end without being reinvested. We also assume you meet the IKE and IKZE withdrawal conditions.</p>'''
+        faq=[('Can I have OKI, IKE and IKZE at the same time?','Yes. They are separate accounts with separate limits, and one does not exclude another.'),
+             ('What if I withdraw from IKE or IKZE early?','With IKE you pay 19% tax on the gain. With IKZE the whole amount is added to your taxable income, which can mean tax of up to 32%.'),
+             ('Can I buy a foreign ETF in OKI?','You can, but the exemption covers assets in złoty and funds that meet the conditions in the act. The value of other assets is taxed from the first złoty. This calculator assumes assets covered by the exemption.'),
+             ('Why does OKI lose out with large amounts?','Because the excess above the limit is taxed every year, even when the portfolio loses money. At a 6% return that is still less than capital gains tax, but more than in IKE, where there is none.')]
+        rel=[('poland-s-new-oki-account-from-1-january-2027-how-much-you-really-save-without',"Poland's new OKI account from 1 January 2027"),('poland-s-ike-and-ikze-use-this-year-s-limit-by-31-december-plus-the-2027-limits','IKE and IKZE: the 2027 limits'),('compound-interest-the-simplest-explanation','Compound interest: the simplest explanation')]
+        out.append(dict(slug='oki-ike-ikze',title='OKI, IKE and IKZE calculator 2027 – which Polish account pays off',h1='OKI, IKE and IKZE calculator',
+            desc='Compare Poland\'s OKI, IKE, IKZE and an ordinary account: what you keep after tax, your income-tax refund and which account to choose. 2027 limits.',
+            lead='Enter how much you save and for how long. See what you keep after tax in each account and which one wins in your situation.',
+            calc=calc_box('oki',form),txt=txt,faq=faq,rel=rel,src=[('Act on personal investment accounts (Journal of Laws 2026 item 1098, in Polish)','https://eli.gov.pl/api/acts/DU/2026/1098/text/T/D20261098L.pdf'),('Strefa Inwestorów – IKE and IKZE limits for 2027 (in Polish)','https://strefainwestorow.pl/emerytura/limity-ike-ikze-2027'),('Financial Ombudsman – IKE and IKZE guide (in Polish)','https://rf.gov.pl/wp-content/uploads/2024/01/Poradnik-RF-IKE-IKZE.pdf')],emo='🏦'))
     return out
 
-PAIRS=[('rata-kredytu','loan-payment'),('cel-oszczednosciowy','savings-goal'),('koszt-pozyczki-rrso','loan-cost-apr'),('poduszka-finansowa','emergency-fund')]
-HUB={'pl':('Kalkulatory finansowe','Darmowe kalkulatory finansowe – rata kredytu, oszczędzanie, RRSO, poduszka finansowa',
+PAIRS=[('rata-kredytu','loan-payment'),('cel-oszczednosciowy','savings-goal'),('koszt-pozyczki-rrso','loan-cost-apr'),('poduszka-finansowa','emergency-fund'),('oki-ike-ikze','oki-ike-ikze')]
+HUB={'pl':('Kalkulatory finansowe','Darmowe kalkulatory finansowe – rata kredytu, oszczędzanie, RRSO, OKI i IKE',
            'Proste, darmowe kalkulatory do domowych finansów: rata kredytu, cel oszczędnościowy, prawdziwy koszt pożyczki (RRSO) i poduszka finansowa. Bez rejestracji, liczą w przeglądarce.',
            'Proste narzędzia do codziennych decyzji o pieniądzach. Każdy kalkulator liczy w Twojej przeglądarce – nic nie wysyłamy – i wyjaśnia wynik na przykładach w złotówkach.'),
-     'en':('Money calculators','Free money calculators – loan payment, savings, APR, emergency fund',
+     'en':('Money calculators','Free money calculators – loan payment, savings, APR, OKI and IKE',
            'Simple, free household finance calculators: loan payments, savings goals, the real cost of a loan (APR) and an emergency fund. No sign-up, everything runs in your browser.',
            'Simple tools for everyday money decisions. Each calculator runs in your browser – we send nothing anywhere – and explains the result with real-life examples.')}
 
