@@ -164,3 +164,9 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **Odnośniki:** `data-guide="slug"` otwiera poradnik z dowolnego miejsca; „?” (`.q-g`) przy oknach i pasek `#lvlBar` w Planie i Analizie (kolejny nieprzeczytany poradnik). Wyłącznik: `S.noHelp` w ustawieniach.
 - `opsN(n)` = polska odmiana „operacja/operacje/operacji”. Uwaga: `/tmp/.../seo.py` było jednorazowe, nie wstawiać znacznika WebSite ponownie.
 - **1.7.1:** `renderAlerts()` rozróżnia wpływy i płatności (same wpływy = „💰 Spodziewane wpływy”, zielone, „czeka od X dni”, przycisk „✓ Wpłynęło”). Zaległa wypłata pokazana na karcie „na ile starczy” nie dubluje się w przypomnieniach (`window.__sfLate`).
+
+## v1.8 (26.12.2026) – „Co już umiesz”, poradniki tam, gdzie się coś robi
+- **Zasada produktu (od użytkownika):** podstawowa obsługa ma być najłatwiejsza dla zwykłej osoby, która ma czuć, że umie i że to jej pomaga. Funkcje dla zaawansowanych mają być łatwe do odkrycia, ale nie mogą przeszkadzać.
+- **Umiejętności:** `SK` w ostatnim bloku `<script>` (5 podstaw + 9 dla chętnych), wykrywane z danych albo z użycia (`S.sk`), zdobyte w `S.skD` (nie znikają). Pasek `#lvlBar` (Start, Plan, Analiza) pokazuje jeden następny krok z przyciskiem „Pokaż mi”; × ukrywa go na 7 dni (`S.skOff`). Okno `#skModal`, też w ustawieniach (`data-skills`). Nową funkcję aplikacji warto dopisać do `SK`.
+- **Menu kopii 💾:** opisy, data ostatniej kopii, link do poradnika. „?” także w oknach importu, budżetu, celu, przelewu, konta, stałej opłaty i raportu (`MODALS`).
+- Poradnik otwarty z narzędzia ma „← Wróć do narzędzia” (`from`): wraca do tej samej zakładki, miejsca i okna.
