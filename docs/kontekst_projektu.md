@@ -170,3 +170,4 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **Umiejętności:** `SK` w ostatnim bloku `<script>` (5 podstaw + 9 dla chętnych), wykrywane z danych albo z użycia (`S.sk`), zdobyte w `S.skD` (nie znikają). Pasek `#lvlBar` (Start, Plan, Analiza) pokazuje jeden następny krok z przyciskiem „Pokaż mi”; × ukrywa go na 7 dni (`S.skOff`). Okno `#skModal`, też w ustawieniach (`data-skills`). Nową funkcję aplikacji warto dopisać do `SK`.
 - **Menu kopii 💾:** opisy, data ostatniej kopii, link do poradnika. „?” także w oknach importu, budżetu, celu, przelewu, konta, stałej opłaty i raportu (`MODALS`).
 - Poradnik otwarty z narzędzia ma „← Wróć do narzędzia” (`from`): wraca do tej samej zakładki, miejsca i okna.
+- **1.8.1:** ścieżki w Poradnikach w dwóch kolumnach `.pa-col` (co druga karta, ostatnia dociąga do dołu); do 900 px `display:contents` + `order`, czyli zwykła kolejność.
