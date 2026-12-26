@@ -177,3 +177,8 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **Język przy pierwszej wizycie:** zawsze polski (Google widział stronę po angielsku), wyjątek: wejście z podstrony `/en/…` (referrer) = angielski. Niepolska przeglądarka dostaje pasek `#langBar` „View in English” (`S.langAsk`, znika po wyborze).
 - **`sameAs`** w danych strukturalnych: TikTok, YouTube (@moneytrackrr), Buy me a coffee.
 - **Search Console 26.12:** 51 zindeksowanych, 69 nie (44 „wykryta – obecnie niezindeksowana”, czyli kolejka Google; 12× 404; 7× noindex, dziś żadna strona nie ma noindex). `www.moneytrackrr.app` nie ma rekordu DNS.
+
+## v1.8.3 (26.12.2026) – jedna nazwa i podstrona „bez logowania”
+- **Nazwa:** wszędzie „Money Trackrr” (zakładka, stopka, ustawienia, regulamin, komunikaty, słownik EN). Starej nazwy „Money Tracker” już nie używać, nazwy nie odmieniać („w Money Trackrr”). Stopka: „© Money Trackrr · wersja X”. Ogólne słowo „tracker” (np. „darmowy tracker wydatków”) zostaje.
+- **`docs/artykuly/landing.py`** (wołany z pages.py) → `/aplikacja-do-budzetu-domowego/` i `/en/budget-app-no-login/`: bez reklam, FAQPage w danych, link w stopce, w FAQ na Home i w mapie strony.
+- **Ruch (Cloudflare Web Analytics, 30 dni do 26.12, bez botów):** ok. 170 wizyt, 270 odsłon. „Account analytics” (5,46 tys. wizyt, 52% błędów 4xx) to głównie boty – nie brać tego za ruch.

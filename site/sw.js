@@ -1,10 +1,10 @@
-/* Money Tracker – service worker (tryb offline)
+/* Money Trackrr – service worker (tryb offline)
  * Strategia: najpierw sieć, a gdy jej nie ma – ostatnia zapisana kopia.
  * Dzięki temu nowa wersja strony pojawia się od razu, gdy jest internet,
  * a bez internetu aplikacja dalej działa.
  * Przy każdej wersji aplikacji podbij CACHE, żeby stare kopie zostały usunięte.
  */
-const CACHE = 'mt-v1.8.2';
+const CACHE = 'mt-v1.8.3';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const NET_TIMEOUT = 4000; // ms – przy słabym zasięgu nie czekamy w nieskończoność
 

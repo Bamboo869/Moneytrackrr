@@ -83,7 +83,7 @@ def md(src):
 
 PENNY='<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#e9a915" stroke="#b8800c" stroke-width="2"/><circle cx="32" cy="32" r="24" fill="#ffd24a" stroke="#e9a915" stroke-width="2"/><path d="M14 22 A21 21 0 0 1 30 10" fill="none" stroke="#fff3c2" stroke-width="3" stroke-linecap="round" opacity=".8"/><g fill="#3a2a06"><ellipse cx="25" cy="29" rx="3" ry="3.6"/><ellipse cx="39" cy="29" rx="3" ry="3.6"/></g><circle cx="19" cy="37" r="3" fill="#ff8a8a" opacity=".45"/><circle cx="45" cy="37" r="3" fill="#ff8a8a" opacity=".45"/><path d="M22 37 Q32 46 42 37" fill="none" stroke="#3a2a06" stroke-width="2.6" stroke-linecap="round"/></svg>'
 
-L={'pl':dict(news='Aktualności',guides='Poradniki',home='Home',tracker='Money Tracker',about='O nas',read='min czytania',
+L={'pl':dict(news='Aktualności',guides='Poradniki',home='Home',tracker='Money Trackrr',about='O nas',read='min czytania',
              by='Redakcja Money Trackrr',chapters='Spis rozdziałów',intro='Wstęp',pct='przeczytane',all_news='Wszystkie aktualności',all_guides='Wszystkie poradniki',
              sug_news='Czytaj też',sug_guide='Inne poradniki',ad='Reklama',copy='🔗 Kopiuj link',share='↗ Udostępnij',copied='Skopiowano link ✓',
              disc='Materiał ma charakter wyłącznie informacyjny i edukacyjny. Nie stanowi porady finansowej, inwestycyjnej, podatkowej ani prawnej.',
@@ -91,7 +91,7 @@ L={'pl':dict(news='Aktualności',guides='Poradniki',home='Home',tracker='Money T
              sub='Twoje finanse, rynek i budżet w jednym miejscu',other='English',calcs='Kalkulatory',terms='Regulamin',privacy='Polityka prywatności',contact='Kontakt',all='Wszystkie artykuły',
              news_h='Aktualności finansowe',news_i='Najważniejsze wiadomości ze świata i z Polski – wyjaśnione prosto: co się stało i co to znaczy dla Twojego portfela. Zawsze z podanymi źródłami.',
              guides_h='Poradniki o pieniądzach',guides_i='Jak oszczędzać, budżetować, wyjść z długów i korzystać z Money Trackrr – krok po kroku, bez żargonu.'),
-   'en':dict(news='News',guides='Guides',home='Home',tracker='Money Tracker',about='About',read='min read',
+   'en':dict(news='News',guides='Guides',home='Home',tracker='Money Trackrr',about='About',read='min read',
              by='Money Trackrr editorial team',chapters='Chapters',intro='Introduction',pct='read',all_news='All news',all_guides='All guides',
              sug_news='Read also',sug_guide='More guides',ad='Advertisement',copy='🔗 Copy link',share='↗ Share',copied='Link copied ✓',
              disc='This material is for information and education only. It is not financial, investment, tax or legal advice.',
@@ -145,7 +145,7 @@ def shell(lang,title,desc,canon,alt,body,ld,og_img=None,og_type='website',extra_
      f'  </div>\n  <div class="tabs" id="tabs">{tabs}</div>\n</div></div>\n'
      f'<section class="view active" id="{vid}">\n{body}\n</section>\n'
      f'<footer class="site"><div class="foot-in"><span>© Money Trackrr</span><span class="foot-links"><a href="{news_u}">{l["all"]}</a><a href="{"/en/calculators/" if lang=="en" else "/kalkulatory/"}">{l["calcs"]}</a>'
-     f'<a href="{about_u}">{l["about"]}</a><a href="{"/en/terms/" if lang=="en" else "/regulamin/"}">{l["terms"]}</a>'
+     f'<a href="{"/en/budget-app-no-login/" if lang=="en" else "/aplikacja-do-budzetu-domowego/"}">{"Budget app" if lang=="en" else "Aplikacja do budżetu"}</a><a href="{about_u}">{l["about"]}</a><a href="{"/en/terms/" if lang=="en" else "/regulamin/"}">{l["terms"]}</a>'
      f'<a href="{"/en/privacy/" if lang=="en" else "/polityka-prywatnosci/"}">{l["privacy"]}</a><a href="{"/en/contact/" if lang=="en" else "/kontakt/"}">{l["contact"]}</a>'
      f'<a href="https://www.tiktok.com/@moneytrackrr" target="_blank" rel="noopener" class="foot-tt">TikTok @moneytrackrr</a></span>'
      f'<span class="coffee-wrap"><a class="coffee" href="https://buymeacoffee.com/moneytrackrr" target="_blank" rel="noopener">☕ Buy me a coffee</a></span></div></footer>\n'
@@ -334,6 +334,9 @@ f'''<h1>About us</h1><p class="lead">Money Trackrr is a small, independent proje
     # v0.25: kalkulatory
     _s=_u.spec_from_file_location('kalk',os.path.join(os.path.dirname(os.path.abspath(__file__)),'kalk.py'));KL=_u.module_from_spec(_s);_s.loader.exec_module(KL)
     kalk_rows=KL.build(shell,write,org,BASE,card_cta,L,SITE,AD_CLIENT,AD_SLOT)
+    # v1.8.3: podstrona „Aplikacja do budżetu domowego bez logowania”
+    _s=_u.spec_from_file_location('landing',os.path.join(os.path.dirname(os.path.abspath(__file__)),'landing.py'));LP=_u.module_from_spec(_s);_s.loader.exec_module(LP)
+    lp_pl,lp_en=LP.build(shell,write,org,BASE,card_cta,L,A,SITE)
     # ---- mapa strony ----
     today=datetime.date.today().isoformat();last=max(a['date'] for a in A)
     def u(loc,lm,alts=None,freq='weekly',pr='0.7'):
@@ -341,6 +344,7 @@ f'''<h1>About us</h1><p class="lead">Money Trackrr is a small, independent proje
         for hl,h in (alts or []):x+=f'<xhtml:link rel="alternate" hreflang="{hl}" href="{BASE}{h}"/>'
         return x+'</url>'
     rows=[u('/',today,None,'daily','1.0'),
+          u(lp_pl,today,[('pl',lp_pl),('en',lp_en)],'monthly','0.9'),u(lp_en,today,[('pl',lp_pl),('en',lp_en)],'monthly','0.8'),
           u('/aktualnosci/',last,[('pl','/aktualnosci/'),('en','/en/news/')],'daily','0.9'),u('/en/news/',last,[('pl','/aktualnosci/'),('en','/en/news/')],'daily','0.8'),
           u('/poradniki/',last,[('pl','/poradniki/'),('en','/en/guides/')],'weekly','0.8'),u('/en/guides/',last,[('pl','/poradniki/'),('en','/en/guides/')],'weekly','0.7'),
           u('/o-nas/',today,[('pl','/o-nas/'),('en','/en/about/')],'monthly','0.4'),u('/en/about/',today,[('pl','/o-nas/'),('en','/en/about/')],'monthly','0.3')]
