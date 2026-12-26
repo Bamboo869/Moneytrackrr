@@ -163,3 +163,4 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **Poradniki t6–t10** (tag „Aplikacja” i nowy „PRO”), obrazki `t_payday, t_bill, t_accounts, t_my` (skrypt robiący zrzuty był poza repo). Ścieżka „Money Trackrr PRO” w `PATHS`.
 - **Odnośniki:** `data-guide="slug"` otwiera poradnik z dowolnego miejsca; „?” (`.q-g`) przy oknach i pasek `#lvlBar` w Planie i Analizie (kolejny nieprzeczytany poradnik). Wyłącznik: `S.noHelp` w ustawieniach.
 - `opsN(n)` = polska odmiana „operacja/operacje/operacji”. Uwaga: `/tmp/.../seo.py` było jednorazowe, nie wstawiać znacznika WebSite ponownie.
+- **1.7.1:** `renderAlerts()` rozróżnia wpływy i płatności (same wpływy = „💰 Spodziewane wpływy”, zielone, „czeka od X dni”, przycisk „✓ Wpłynęło”). Zaległa wypłata pokazana na karcie „na ile starczy” nie dubluje się w przypomnieniach (`window.__sfLate`).
