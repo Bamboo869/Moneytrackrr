@@ -1,7 +1,7 @@
 Budżety, cele i stałe opłaty w Money Trackrr – jak z nich korzystać
 Zapisywanie wydatków to dopiero połowa sukcesu. Druga połowa to plan: ile chcesz wydać, na co odkładasz i jakie opłaty przyjdą w tym miesiącu. Pokazujemy, jak ustawić to w trzech oknach.
 ---
-Sama lista wydatków mówi Ci, co się stało. Budżety, cele i stałe opłaty mówią, co się **stanie** – i pozwalają zareagować, zanim pieniądze się skończą. Te trzy okna są w układzie „Planista” i „Pełny”. Jeśli ich nie widzisz, włącz je w ⚙️ → „Układ okien” → „Edytuj”.
+Sama lista wydatków mówi Ci, co się stało. Budżety, cele i stałe opłaty mówią, co się **stanie** – i pozwalają zareagować, zanim pieniądze się skończą. Te trzy okna znajdziesz w zakładce **Plan**.
 
 ## Budżety: limit na grupę wydatków
 
@@ -51,9 +51,9 @@ Czynsz, prąd, telefon, Netflix, a także wypłata – to kwoty, które pojawiaj
 
 1. Kliknij „+ Dodaj stałą opłatę”.
 2. Wpisz **nazwę** (np. Czynsz), **domyślną kwotę** i **dzień miesiąca**, w którym zwykle płacisz.
-3. Wybierz rodzaj: **„Opłata lub przychód”** (zwykły rachunek albo wpływ) albo **„Wpłata na cel”** (automatyczne odkładanie na wybrany cel).
+3. Wybierz u góry rodzaj: **„Opłata”**, **„Przychód”** (np. wypłata) albo **„Na cel”** (automatyczne odkładanie na wybrany cel).
 4. Wybierz kategorię, a jeśli masz kilka kont – konto, z którego płacisz.
-5. Zaznacz **„Auto”**, jeśli opłata ma się zaksięgować sama w dniu płatności.
+5. Włącz **„Księguj samo”**, jeśli opłata ma się zaksięgować sama w dniu płatności.
 
 **Jak to działa na co dzień:** każda opłata ma w danym miesiącu przycisk **„Zaksięguj”**. Kliknięcie dopisuje ją do listy operacji z właściwą kwotą i datą, a kafelek zmienia się na „Zaksięgowane”. Jeśli kwota w tym miesiącu jest inna (np. wyższy rachunek za prąd), po prostu popraw ją w kafelku przed zaksięgowaniem.
 
@@ -63,7 +63,7 @@ Opłaty, których termin się zbliża albo minął, pojawiają się na górze st
 
 ## Konta i przelewy
 
-Jeśli trzymasz pieniądze w kilku miejscach – konto główne, oszczędnościowe, gotówka – dodaj je w oknie „👛 Konta” (z saldem początkowym). Przycisk „⇄ Przelew” przenosi pieniądze między kontami bez zapisywania ich jako wydatku. Stała opłata typu „Wpłata na cel” może co miesiąc przelewać pieniądze z konta głównego na oszczędnościowe.
+Jeśli trzymasz pieniądze w kilku miejscach – konto główne, oszczędnościowe, gotówka – dodaj je w oknie „👛 Konta” (z saldem początkowym). Przycisk „⇄ Przelew” przenosi pieniądze między kontami bez zapisywania ich jako wydatku. Stała opłata typu „Na cel” może co miesiąc przelewać pieniądze z konta głównego na oszczędnościowe.
 
 ## Jak to połączyć w prosty system
 

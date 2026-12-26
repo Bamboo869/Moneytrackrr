@@ -1,7 +1,7 @@
 Budgets, goals and recurring payments in Money Trackrr – how to use them
 Recording expenses is only half the job. The other half is a plan: how much you want to spend, what you are saving for and which bills are coming this month. Here is how to set it up in three windows.
 ---
-A list of expenses tells you what happened. Budgets, goals and recurring payments tell you what **will** happen – and let you react before the money runs out. These three windows are part of the "Planner" and "Full" layouts. If you do not see them, turn them on in ⚙️ → "Window layout" → "Edit".
+A list of expenses tells you what happened. Budgets, goals and recurring payments tell you what **will** happen – and let you react before the money runs out. You will find these three windows in the **Plan** tab.
 
 ## Budgets: a limit for a group of expenses
 
@@ -51,9 +51,9 @@ Rent, electricity, phone, Netflix – and your salary – are amounts that appea
 
 1. Click "+ Add recurring payment".
 2. Enter a **name** (e.g. Rent), a **default amount** and the **day of the month** you usually pay.
-3. Choose the type: **a payment or income** (an ordinary bill or inflow) or **"Goal deposit"** (automatic saving towards a chosen goal).
+3. Choose the type at the top: **"Bill"**, **"Income"** (such as your salary) or **"To a goal"** (automatic saving towards a chosen goal).
 4. Choose a category and, if you have several accounts, the account you pay from.
-5. Tick **"Auto"** if the payment should book itself on the due date.
+5. Turn on **"Book automatically"** if the payment should book itself on the due date.
 
 **How it works day to day:** each payment has a **"Book"** button for the current month. Clicking it adds it to your transactions with the right amount and date, and the tile changes to "Booked". If the amount is different this month (say, a higher electricity bill), just correct it in the tile before booking.
 
@@ -63,7 +63,7 @@ Payments that are due soon or overdue appear at the top of the page as **"Upcomi
 
 ## Accounts and transfers
 
-If you keep money in several places – a main account, a savings account, cash – add them in the "👛 Accounts" window (with an opening balance). The "⇄ Transfer" button moves money between accounts without recording it as an expense. A recurring "Goal deposit" can move money from your main account to your savings account every month.
+If you keep money in several places – a main account, a savings account, cash – add them in the "👛 Accounts" window (with an opening balance). The "⇄ Transfer" button moves money between accounts without recording it as an expense. A recurring "To a goal" can move money from your main account to your savings account every month.
 
 ## Putting it together into a simple system
 

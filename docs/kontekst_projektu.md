@@ -156,3 +156,10 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **`#safeBar`** (ostatni blok `<script>`): (saldo wybranych kont − nieopłacone opłaty stałe i planowane wydatki do końca okresu + dzisiejsze wydatki) / dni − dzisiejsze wydatki. Okres: `S.safeDay` (0 = koniec miesiąca, 1–31 = dzień przed wypłatą). `S.safeOff` = konta pominięte (domyślnie te z „oszcz/saving/lokat” w nazwie). `S.safeHide` = ukrycie (ustawienia). Przyszłe przychody nie są liczone.
 - **Opłaty stałe** mają `r.acc` (brak = pierwsze konto); `#recAcc`, `#editRecAcc`; `bookRec` zapisuje na to konto.
 - **Klik w konto** → `accGo(id)`: Wpisy, wszystkie miesiące, filtr `F.acc` z etykietą `#fAct`; filtr znika po wyjściu z Wpisów. Edycja konta pod ✏️.
+
+## v1.7 (26.12.2026) – „Na ile starczy kasy”, formularz stałych opłat, poradniki PRO
+- **Karta `#safeBar`** (zastąpiła „Możesz dziś wydać”, użytkownik nie chciał takiego brzmienia): „Przy X dziennie kasa skończy się tuż przed wypłatą”. Koniec okresu: `S.safeSrc` = `rec:ID` (stały przychód z listy) / `eom` / `day` + `S.safeDay`; brak = najbliższy stały przychód, a gdy go nie ma – koniec miesiąca. Tempo = średnia z 30 dni bez rachunków, inwestycji i wpłat na cele. Suwak `#sfR` (`fate()`), przycisk „Już przyszła” księguje zaległą wypłatę. API: `window.__safe`.
+- **Formularz stałej opłaty** (`make()` w osobnym bloku, `window.__rec.add('inc'|'exp'|'goal')`): te same pola `#rec*` i `#editRec*`, nowy wygląd, podpowiedzi, rodzaj z 3 opcji (kind + typ kategorii).
+- **Poradniki t6–t10** (tag „Aplikacja” i nowy „PRO”), obrazki `t_payday, t_bill, t_accounts, t_my` (skrypt robiący zrzuty był poza repo). Ścieżka „Money Trackrr PRO” w `PATHS`.
+- **Odnośniki:** `data-guide="slug"` otwiera poradnik z dowolnego miejsca; „?” (`.q-g`) przy oknach i pasek `#lvlBar` w Planie i Analizie (kolejny nieprzeczytany poradnik). Wyłącznik: `S.noHelp` w ustawieniach.
+- `opsN(n)` = polska odmiana „operacja/operacje/operacji”. Uwaga: `/tmp/.../seo.py` było jednorazowe, nie wstawiać znacznika WebSite ponownie.

@@ -48,6 +48,11 @@ NEW=[ # key, kind, slug, tag, date, cover, alt, featured
  ('t5','guide','jak-zainstalowac-aplikacje','Aplikacja','2026-10-16','1554224155-8d04cb21cd6c','Smartfon z otwartą aplikacją',False),
  ('t2','guide','budzety-cele-stale-oplaty','Aplikacja','2026-10-16','1578091436046-ecd3f4fe6992','Słoik z monetami z napisem „house fund”',False),
  ('t3','guide','pieniazek-porady-bez-ai','Aplikacja','2026-10-16','1619718082268-5a1b74988497','Złote i srebrne monety',False),
+ ('t6','guide','jak-ustawic-wyplate-i-stale-oplaty','Aplikacja','2026-12-26','1767423646401-cd5b90ba5e11','Plik polskich banknotów w portfelu',False),
+ ('t7','guide','konta-i-salda-jak-ustawic','Aplikacja','2026-12-26','1563013544-824ae1b704d3','Osoba przy laptopie trzymająca kartę płatniczą',False),
+ ('t8','guide','jak-dziala-money-trackrr-co-sie-z-czym-laczy','PRO','2026-12-26','1554224155-6726b3ff858f','Osoba z dokumentami, długopisem i kalkulatorem',False),
+ ('t9','guide','cele-i-budzety-jak-pro','PRO','2026-12-26','1633158829585-23ba8f7c8caf','Osoba układająca monety w stosy',False),
+ ('t10','guide','money-trackrr-jak-pro','PRO','2026-12-26','1709880945165-d2208c6ad2ec','Kalkulator obok laptopa',False),
  ('t4','guide','kopia-zapasowa-telefon','Aplikacja','2026-10-16','1713947506242-8fcae733d158','Kobieta przy stole patrząca w telefon',False),
 # v0.23.3: stare, zbyt krótkie poradniki napisane od nowa (te same adresy)
  ('o1','guide','inflacja-po-ludzku','Inflacja','2026-10-25','1654370849443-0aa7e3d2920f','Etykieta z ceną',False),
