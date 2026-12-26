@@ -209,7 +209,7 @@ def article_html(a,lang,A_by_kind):
     return out,title,summ,body,cover,tag,guide,k_path,k_name,ads
 
 def org():
-    return {'@type':'Organization','name':'Money Trackrr','url':BASE+'/','logo':{'@type':'ImageObject','url':BASE+'/icons/icon-512.png'}}
+    return {'@type':'Organization','name':'Money Trackrr','url':BASE+'/','logo':{'@type':'ImageObject','url':BASE+'/icons/icon-512.png'},'sameAs':['https://www.tiktok.com/@moneytrackrr','https://www.youtube.com/@moneytrackrr','https://buymeacoffee.com/moneytrackrr']}
 
 # podpis autora; to samo w aplikacji (AU_BOX w site/index.html)
 AU_BOX={'pl':'''<aside class="rd-au"><span class="rd-av" aria-hidden="true">TW</span><div><b>Tomasz W.</b><em>Redaktor, deweloper</em><p>Stworzył i prowadzi Money Trackrr, darmową aplikację do budżetu domowego. Redaguje aktualności i poradniki oraz buduje kalkulatory.</p><nav><a href="/o-nas/#jak">Jak powstają artykuły</a><a href="mailto:kontakt@moneytrackrr.app">Zgłoś błąd</a><a href="https://www.tiktok.com/@moneytrackrr" target="_blank" rel="noopener">TikTok</a></nav></div></aside>''','en':'''<aside class="rd-au"><span class="rd-av" aria-hidden="true">TW</span><div><b>Tommy W.</b><em>Editor, developer</em><p>Created and runs Money Trackrr, a free household budget app. Edits the news and guides and builds the calculators.</p><nav><a href="/en/about/#how">How our articles are made</a><a href="mailto:kontakt@moneytrackrr.app">Report a mistake</a><a href="https://www.tiktok.com/@moneytrackrr" target="_blank" rel="noopener">TikTok</a></nav></div></aside>'''}
@@ -269,9 +269,22 @@ def build():
                 'mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':BASE+(f'/en/a/{a["slugEn"]}/' if en else f'/a/{a["slug"]}/')} for i,a in enumerate(items)]}}
             write(path,shell(lang,f'{h} | Money Trackrr',intro[:158],path,alt,body,ld,None,'website','',tab='guides' if guide else 'news'))
     # ---- O nas ----
-    ABOUT={'pl':('O nas – kim jesteśmy i jak piszemy','Money Trackrr to darmowe narzędzie do budżetu domowego i serwis z wiadomościami o pieniądzach. Wyjaśniamy, kto za nim stoi i jak powstają artykuły.',
+    ABOUT={'pl':('O nas – czym Money Trackrr różni się od innych aplikacji do budżetu','Money Trackrr to darmowa aplikacja do budżetu bez konta i bez reklam w narzędziu. Porównanie z YNAB, Spendee i Wallet, co umie i dla kogo jest.',
 f'''<h1>O nas</h1><p class="lead">Money Trackrr to mały, niezależny projekt: darmowy tracker wydatków i budżetu oraz serwis, który tłumaczy wiadomości ze świata finansów na język domowego portfela.</p>
-<h2>Narzędzie</h2><p>Tracker działa w przeglądarce i offline, bez zakładania konta. Twoje dane zostają na Twoim urządzeniu – nie wysyłamy ich na żaden serwer i nie przekazujemy reklamodawcom. Możesz zainstalować go jak aplikację na telefonie i komputerze.</p>
+<h2 id="narzedzie">Co to jest Money Trackrr</h2><p>Money Trackrr to darmowa aplikacja do budżetu domowego. Działa w przeglądarce na telefonie i komputerze, także bez internetu, i nie wymaga konta. Twoje dane zostają na Twoim urządzeniu – nie wysyłamy ich na żaden serwer i nie przekazujemy reklamodawcom.</p>
+<ul><li><strong>Na co dzień:</strong> kalendarz wydatków i przychodów, szybki wpis, budżety kategorii, cele oszczędnościowe i stałe opłaty z przypomnieniem.</li>
+<li><strong>Przed wypłatą:</strong> aplikacja liczy, przy jakich wydatkach dziennie kasa starczy do wypłaty.</li>
+<li><strong>Dla chętnych:</strong> kilka kont i przelewy między nimi, wykresy, import CSV z banku, własny układ okien.</li></ul>
+<h2 id="porownanie">Czym różni się od innych aplikacji</h2>
+<p>W wielu aplikacjach do budżetu instalacja jest darmowa, a wygodne funkcje są w abonamencie. U nas nie ma wersji płatnej, więc nie ma też czego blokować.</p>
+<div class="cmp"><table><thead><tr><th></th><th>Money Trackrr</th><th>YNAB</th><th>Spendee</th><th>Wallet</th></tr></thead><tbody>
+<tr><th>Cena</th><td data-l="Money Trackrr" class="ok">0 zł, bez wersji płatnej</td><td data-l="YNAB">14,99 USD miesięcznie albo 109 USD rocznie</td><td data-l="Spendee">0 USD, a wersje płatne od 27,99 do 35,99 USD rocznie</td><td data-l="Wallet">wersja darmowa i Premium</td></tr>
+<tr><th>Co jest za darmo</th><td data-l="Money Trackrr" class="ok">wszystkie funkcje, bez limitu czasu</td><td data-l="YNAB">34 dni próbne</td><td data-l="Spendee">jeden portfel gotówkowy i jeden budżet ogólny</td><td data-l="Wallet">czwarte konto wymaga Premium</td></tr>
+<tr><th>Automatyczne pobieranie z banku</th><td data-l="Money Trackrr">nie, wpisujesz sam albo wgrywasz plik CSV</td><td data-l="YNAB">tak, dla obsługiwanych banków</td><td data-l="Spendee">tylko w Premium</td><td data-l="Wallet">tylko w Premium</td></tr>
+</tbody></table></div>
+<p class="cmp-n">Stan na 26.12.2026, ceny amerykańskie ze stron producentów. W Polsce mogą być inne. Źródła: <a href="https://www.ynab.com/pricing" rel="nofollow noopener" target="_blank">YNAB</a>, <a href="https://www.spendee.com/pricing" rel="nofollow noopener" target="_blank">Spendee</a>, <a href="https://support.budgetbakers.com/hc/en-us/articles/7151349344018-Everything-about-Premium" rel="nofollow noopener" target="_blank">Wallet by BudgetBakers</a>. Nazwy należą do ich właścicieli. Widzisz błąd? Napisz, poprawimy.</p>
+<h3>Dlaczego nie łączymy się z bankiem</h3><p>To świadomy wybór. Nie musisz nikomu dawać dostępu do konta, a wydatek wpisany ręcznie naprawdę zauważasz. Trwa to kilka sekund.</p>
+<h3>Kiedy lepiej wybrać coś innego</h3><p>Jeśli chcesz, żeby transakcje same spływały z banku, albo potrzebujesz jednego budżetu na bieżąco na kilku urządzeniach, płatna aplikacja będzie wygodniejsza. Money Trackrr trzyma dane na jednym urządzeniu, a na drugie przeniesiesz je plikiem kopii zapasowej. Warto robić ją regularnie, bo wyczyszczenie danych przeglądarki usuwa też budżet.</p>
 <h2 id="jak">Jak powstają artykuły</h2><ul>
 <li><strong>Zawsze podajemy źródła.</strong> Pod każdym tekstem znajdziesz linki do materiałów, na których się opieramy: instytucji publicznych, agencji informacyjnych i serwisów finansowych.</li>
 <li><strong>Fakty według stanu na dzień publikacji.</strong> Liczby (ceny, kursy, stopy procentowe) podajemy z datą – sytuacja może się później zmienić.</li>
@@ -283,9 +296,22 @@ f'''<h1>O nas</h1><p class="lead">Money Trackrr to mały, niezależny projekt: d
 <h2>Finansowanie</h2><p>Projekt jest darmowy. Utrzymują go reklamy Google wyświetlane wyłącznie w artykułach (nigdy w samym trackerze) oraz dobrowolne wsparcie na <a href="https://buymeacoffee.com/moneytrackrr" rel="noopener">Buy me a coffee</a>.</p>
 <h2>Kontakt</h2><p>Napisz na <a href="mailto:kontakt@moneytrackrr.app">kontakt@moneytrackrr.app</a> albo przez TikToka: <a href="https://www.tiktok.com/@moneytrackrr" rel="noopener">@moneytrackrr</a>. Wszystkie sposoby kontaktu znajdziesz na stronie <a href="/kontakt/">Kontakt</a>, a zasady przetwarzania danych w <a href="/polityka-prywatnosci/">Polityce prywatności</a>.</p>
 {card_cta(L['pl'],'about')}'''),
-     'en':('About us – who we are and how we write','Money Trackrr is a free household budget tool and a money news site. Here is who is behind it and how our articles are made.',
+     'en':('About us – how Money Trackrr differs from other budget apps','Money Trackrr is a free budget app with no account and no ads in the tool. How it compares with YNAB, Spendee and Wallet, what it does and who it is for.',
 f'''<h1>About us</h1><p class="lead">Money Trackrr is a small, independent project: a free expense and budget tracker, plus a site that translates financial news into what it means for your wallet.</p>
-<h2>The tool</h2><p>The tracker runs in your browser and offline, with no account. Your data stays on your device – we never send it to a server or share it with advertisers. You can install it like an app on your phone or computer.</p>
+<h2 id="tool">What Money Trackrr is</h2><p>Money Trackrr is a free household budget app. It runs in the browser on your phone and computer, offline too, and needs no account. Your data stays on your device – we never send it to a server or share it with advertisers.</p>
+<ul><li><strong>Every day:</strong> a calendar of spending and income, quick entry, category budgets, savings goals and recurring bills with reminders.</li>
+<li><strong>Before payday:</strong> the app works out how much a day you can spend and still make it to payday.</li>
+<li><strong>If you want more:</strong> several accounts and transfers between them, charts, CSV import from your bank and your own window layout.</li></ul>
+<h2 id="comparison">How it differs from other apps</h2>
+<p>Many budget apps are free to install but keep the convenient features behind a subscription. We have no paid version, so there is nothing to lock.</p>
+<div class="cmp"><table><thead><tr><th></th><th>Money Trackrr</th><th>YNAB</th><th>Spendee</th><th>Wallet</th></tr></thead><tbody>
+<tr><th>Price</th><td data-l="Money Trackrr" class="ok">free, no paid version</td><td data-l="YNAB">$14.99 a month or $109 a year</td><td data-l="Spendee">$0, with paid plans from $27.99 to $35.99 a year</td><td data-l="Wallet">free version and Premium</td></tr>
+<tr><th>What you get for free</th><td data-l="Money Trackrr" class="ok">every feature, no time limit</td><td data-l="YNAB">34-day trial</td><td data-l="Spendee">one cash wallet and one overall budget</td><td data-l="Wallet">a fourth account needs Premium</td></tr>
+<tr><th>Automatic bank import</th><td data-l="Money Trackrr">no, you type entries in or upload a CSV file</td><td data-l="YNAB">yes, for supported banks</td><td data-l="Spendee">Premium only</td><td data-l="Wallet">Premium only</td></tr>
+</tbody></table></div>
+<p class="cmp-n">As of 26 December 2026, US prices from the makers’ own pages. Prices in your country may differ. Sources: <a href="https://www.ynab.com/pricing" rel="nofollow noopener" target="_blank">YNAB</a>, <a href="https://www.spendee.com/pricing" rel="nofollow noopener" target="_blank">Spendee</a>, <a href="https://support.budgetbakers.com/hc/en-us/articles/7151349344018-Everything-about-Premium" rel="nofollow noopener" target="_blank">Wallet by BudgetBakers</a>. Names belong to their owners. Spotted a mistake? Tell us and we will fix it.</p>
+<h3>Why we don’t connect to your bank</h3><p>It is a deliberate choice. You don’t have to give anyone access to your account, and you really notice an expense you typed in yourself. It takes a few seconds.</p>
+<h3>When another app is a better fit</h3><p>If you want transactions to flow in from your bank, or need one live budget across several devices, a paid app will be more convenient. Money Trackrr keeps data on one device, and you move it to another with a backup file. Make one regularly, because clearing your browser data also deletes your budget.</p>
 <h2 id="how">How our articles are made</h2><ul>
 <li><strong>We always cite sources.</strong> Below every article you will find links to the material we rely on: public institutions, news agencies and financial outlets.</li>
 <li><strong>Facts as of the publication date.</strong> Numbers (prices, exchange rates, interest rates) come with a date – things may change later.</li>

@@ -881,3 +881,9 @@ a.sug{color:inherit;text-decoration:none}a.sug:hover b{color:var(--blue)}
 .rd-au nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;font-weight:650}.rd-au nav a{color:var(--blue);text-decoration:none}.rd-au nav a:hover{text-decoration:underline}
 /* v1.3.3: kropki list nie uciekają poza ekran */
 .about ul,.about ol{padding-left:22px;margin:.4em 0 1em}.about li{margin:.35em 0}.about h1{line-height:1.2}
+
+/* v1.8.2: porównanie aplikacji na stronie O nas */
+.about h3{margin:1.4em 0 .2em}.cmp{margin:1em 0 .6em}.cmp table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45;table-layout:fixed}
+.cmp th,.cmp td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.cmp tbody th{font-weight:700}.cmp thead th{font-size:14px}
+.cmp td.ok,.cmp thead th:nth-child(2){color:var(--blue);font-weight:700}.about .cmp-n{font-size:13.5px;line-height:1.6;color:var(--muted)}
+@media(max-width:640px){.cmp thead{display:none}.cmp table,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block}.cmp tr{padding:10px 0 12px;border-bottom:1px solid var(--line)}.cmp tbody th{border:0;padding:4px 0 6px;font-size:16px}.cmp td{border:0;padding:4px 0;display:grid;grid-template-columns:118px 1fr;gap:10px}.cmp td::before{content:attr(data-l);color:var(--muted);font-weight:600}}

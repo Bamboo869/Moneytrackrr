@@ -171,3 +171,9 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **Menu kopii 💾:** opisy, data ostatniej kopii, link do poradnika. „?” także w oknach importu, budżetu, celu, przelewu, konta, stałej opłaty i raportu (`MODALS`).
 - Poradnik otwarty z narzędzia ma „← Wróć do narzędzia” (`from`): wraca do tej samej zakładki, miejsca i okna.
 - **1.8.1:** ścieżki w Poradnikach w dwóch kolumnach `.pa-col` (co druga karta, ostatnia dociąga do dołu); do 900 px `display:contents` + `order`, czyli zwykła kolejność.
+
+## v1.8.2 (26.12.2026) – O nas z porównaniem, strona główna po polsku
+- **`/o-nas/`, `/en/about/`** (`ABOUT` w `docs/artykuly/pages.py`): opis aplikacji, tabela `.cmp` z YNAB, Spendee i Wallet (ceny ze stron producentów, stan na 26.12.2026 – przy zmianie cen zaktualizować tabelę i datę), „Dlaczego nie łączymy się z bankiem”, „Kiedy lepiej wybrać coś innego”.
+- **Język przy pierwszej wizycie:** zawsze polski (Google widział stronę po angielsku), wyjątek: wejście z podstrony `/en/…` (referrer) = angielski. Niepolska przeglądarka dostaje pasek `#langBar` „View in English” (`S.langAsk`, znika po wyborze).
+- **`sameAs`** w danych strukturalnych: TikTok, YouTube (@moneytrackrr), Buy me a coffee.
+- **Search Console 26.12:** 51 zindeksowanych, 69 nie (44 „wykryta – obecnie niezindeksowana”, czyli kolejka Google; 12× 404; 7× noindex, dziś żadna strona nie ma noindex). `www.moneytrackrr.app` nie ma rekordu DNS.
