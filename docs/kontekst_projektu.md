@@ -190,5 +190,4 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **Ścieżka nauki:** `docs/artykuly/lessons.py` → `/nauka/` i `/en/learn/` + 7 lekcji (treść, kalkulator, zadanie, „Zrobione”). Postęp: `mt_lessons_v1` + `S.les` (kopia zapasowa). Filmik: wpisać id z YouTube w `YT`/`YT_EN` i uruchomić build.py; bez id nie ma pustego miejsca. Lekcja 7 ma stawki obligacji na styczeń 2027 – aktualizować. Ton: „sam się uczę”, nie „uczę Was”.
 - **W aplikacji:** karta `.lp-path` w Poradnikach, `window.__les`; Pieniążek ma porady `path_fix` → `path_acc` → `path_bond` (jedna naraz) i przycisk „📖 Lekcja N”.
 - **Opinie:** `#fbModal` + `.fb-ask` na dole narzędzia, wysyłka mailem na kontakt@.
-- **Autor:** Tommy ma 19 lat, technikum informatyczne skończył w połowie 2026. Wieku nie podajemy na stronie.
 - **Feedback z Wykopu (27.12):** za ciemno i mało czytelnie; im prościej, tym lepiej; żal, że nikt nie powiedział o obligacjach; „jedna z pierdyliarda apek”.
