@@ -145,7 +145,7 @@ def shell(lang,title,desc,canon,alt,body,ld,og_img=None,og_type='website',extra_
      f'  </div>\n  <div class="tabs" id="tabs">{tabs}</div>\n</div></div>\n'
      f'<section class="view active" id="{vid}">\n{body}\n</section>\n'
      f'<footer class="site"><div class="foot-in"><span>© Money Trackrr</span><span class="foot-links"><a href="{news_u}">{l["all"]}</a><a href="{"/en/calculators/" if lang=="en" else "/kalkulatory/"}">{l["calcs"]}</a>'
-     f'<a href="{"/en/budget-app-no-login/" if lang=="en" else "/aplikacja-do-budzetu-domowego/"}">{"Budget app" if lang=="en" else "Aplikacja do budżetu"}</a><a href="{about_u}">{l["about"]}</a><a href="{"/en/terms/" if lang=="en" else "/regulamin/"}">{l["terms"]}</a>'
+     f'<a href="{"/en/learn/" if lang=="en" else "/nauka/"}">{"Learning path" if lang=="en" else "Ścieżka nauki"}</a><a href="{"/en/budget-app-no-login/" if lang=="en" else "/aplikacja-do-budzetu-domowego/"}">{"Budget app" if lang=="en" else "Aplikacja do budżetu"}</a><a href="{about_u}">{l["about"]}</a><a href="{"/en/terms/" if lang=="en" else "/regulamin/"}">{l["terms"]}</a>'
      f'<a href="{"/en/privacy/" if lang=="en" else "/polityka-prywatnosci/"}">{l["privacy"]}</a><a href="{"/en/contact/" if lang=="en" else "/kontakt/"}">{l["contact"]}</a>'
      f'<a href="https://www.tiktok.com/@moneytrackrr" target="_blank" rel="noopener" class="foot-tt">TikTok @moneytrackrr</a></span>'
      f'<span class="coffee-wrap"><a class="coffee" href="https://buymeacoffee.com/moneytrackrr" target="_blank" rel="noopener">☕ Buy me a coffee</a></span></div></footer>\n'
@@ -337,6 +337,9 @@ f'''<h1>About us</h1><p class="lead">Money Trackrr is a small, independent proje
     # v1.8.3: podstrona „Aplikacja do budżetu domowego bez logowania”
     _s=_u.spec_from_file_location('landing',os.path.join(os.path.dirname(os.path.abspath(__file__)),'landing.py'));LP=_u.module_from_spec(_s);_s.loader.exec_module(LP)
     lp_pl,lp_en=LP.build(shell,write,org,BASE,card_cta,L,A,SITE)
+    # v1.9: ścieżka nauki
+    _s=_u.spec_from_file_location('lessons',os.path.join(os.path.dirname(os.path.abspath(__file__)),'lessons.py'));LE=_u.module_from_spec(_s);_s.loader.exec_module(LE)
+    le_urls=LE.build(shell,write,org,BASE,L,A)
     # ---- mapa strony ----
     today=datetime.date.today().isoformat();last=max(a['date'] for a in A)
     def u(loc,lm,alts=None,freq='weekly',pr='0.7'):
@@ -344,6 +347,7 @@ f'''<h1>About us</h1><p class="lead">Money Trackrr is a small, independent proje
         for hl,h in (alts or []):x+=f'<xhtml:link rel="alternate" hreflang="{hl}" href="{BASE}{h}"/>'
         return x+'</url>'
     rows=[u('/',today,None,'daily','1.0'),
+          *[u(p,LE.UPD,[(lg,p),('en' if lg=='pl' else 'pl',al)],'monthly','0.8') for p,al,lg in le_urls],
           u(lp_pl,today,[('pl',lp_pl),('en',lp_en)],'monthly','0.9'),u(lp_en,today,[('pl',lp_pl),('en',lp_en)],'monthly','0.8'),
           u('/aktualnosci/',last,[('pl','/aktualnosci/'),('en','/en/news/')],'daily','0.9'),u('/en/news/',last,[('pl','/aktualnosci/'),('en','/en/news/')],'daily','0.8'),
           u('/poradniki/',last,[('pl','/poradniki/'),('en','/en/guides/')],'weekly','0.8'),u('/en/guides/',last,[('pl','/poradniki/'),('en','/en/guides/')],'weekly','0.7'),

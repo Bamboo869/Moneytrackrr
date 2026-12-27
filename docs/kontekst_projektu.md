@@ -182,3 +182,13 @@ Aktualna wersja: **0.20** (v0.20: Google AdSense `ca-pub-6452210585951054` – m
 - **Nazwa:** wszędzie „Money Trackrr” (zakładka, stopka, ustawienia, regulamin, komunikaty, słownik EN). Starej nazwy „Money Tracker” już nie używać, nazwy nie odmieniać („w Money Trackrr”). Stopka: „© Money Trackrr · wersja X”. Ogólne słowo „tracker” (np. „darmowy tracker wydatków”) zostaje.
 - **`docs/artykuly/landing.py`** (wołany z pages.py) → `/aplikacja-do-budzetu-domowego/` i `/en/budget-app-no-login/`: bez reklam, FAQPage w danych, link w stopce, w FAQ na Home i w mapie strony.
 - **Ruch (Cloudflare Web Analytics, 30 dni do 26.12, bez botów):** ok. 170 wizyt, 270 odsłon. „Account analytics” (5,46 tys. wizyt, 52% błędów 4xx) to głównie boty – nie brać tego za ruch.
+
+## v1.8.4 i v1.9 (27.12.2026) – motyw z systemu, ścieżka nauki, opinie
+- **Motyw:** nowa osoba (brak `mt_settings_v1`) ma `S.themeAuto=1` i dostaje jasny/ciemny jak w systemie, na żywo. `#btnTheme` w nagłówku albo wybór w ustawieniach wyłącza auto (`S.picked=1`); w wyborze motywu jest pole „tak jak w moim urządzeniu”. Dawni użytkownicy zachowują swój motyw. Mały skrypt w `<head>` ustawia motyw przed narysowaniem strony; podstrony robią to samo (`THEME_JS`).
+- **Czytelność:** mocniejsze `--muted` w 4 motywach, na telefonie drobne napisy min. 12 px (wyjątki: dolny pasek 11, kwoty w kalendarzu 10,5), w jasnym motywie ciemniejsze plakietki.
+- **Home:** wyliczanka `.hx-do` (Zapiszesz / Odnajdziesz zgubę / Nauczysz się / Przeczytasz) zamiast akapitu.
+- **Ścieżka nauki:** `docs/artykuly/lessons.py` → `/nauka/` i `/en/learn/` + 7 lekcji (treść, kalkulator, zadanie, „Zrobione”). Postęp: `mt_lessons_v1` + `S.les` (kopia zapasowa). Filmik: wpisać id z YouTube w `YT`/`YT_EN` i uruchomić build.py; bez id nie ma pustego miejsca. Lekcja 7 ma stawki obligacji na styczeń 2027 – aktualizować. Ton: „sam się uczę”, nie „uczę Was”.
+- **W aplikacji:** karta `.lp-path` w Poradnikach, `window.__les`; Pieniążek ma porady `path_fix` → `path_acc` → `path_bond` (jedna naraz) i przycisk „📖 Lekcja N”.
+- **Opinie:** `#fbModal` + `.fb-ask` na dole narzędzia, wysyłka mailem na kontakt@.
+- **Autor:** Tommy ma 19 lat, technikum informatyczne skończył w połowie 2026. Wieku nie podajemy na stronie.
+- **Feedback z Wykopu (27.12):** za ciemno i mało czytelnie; im prościej, tym lepiej; żal, że nikt nie powiedział o obligacjach; „jedna z pierdyliarda apek”.
