@@ -107,7 +107,7 @@ def words(t):return len(re.findall(r'\w+',t or ''))
 VER=['']
 # motyw z ustawień aplikacji (ten sam localStorage), ustawiany zanim strona się narysuje – bez mignięcia
 THEME_JS=("<script>(function(){var d=document.documentElement,A={dark:'#4d90fe',light:'#2563eb',cream:'#b9722f',midnight:'#5b9bff',halloween:'#ff7a1a',swieta:'#f4c75a'};"
-          "try{var s=JSON.parse(localStorage.getItem('mt_settings_v1')||'{}'),t=A[s.theme]?s.theme:'dark';d.dataset.theme=t;var a=s.accent||A[t];"
+          "try{var s=JSON.parse(localStorage.getItem('mt_settings_v1')||'{}'),t=!s.theme||s.themeAuto?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):A[s.theme]?s.theme:'dark';d.dataset.theme=t;var a=s.accent||A[t];"
           "d.style.setProperty('--blue',a);d.style.setProperty('--blue-bg',a+'1f');if(s.spookyAnim===false)d.classList.add('sp-still');}catch(e){d.dataset.theme='dark';}})();</script>")
 
 def shell(lang,title,desc,canon,alt,body,ld,og_img=None,og_type='website',extra_head='',robots='index,follow,max-image-preview:large',tab='news',reader=False):
